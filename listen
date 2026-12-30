@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+umask 077
+if [ "$#" -eq 0 ]; then
+  set -- demo pilotless
+fi
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+if [ -n "${PARALLAX_PYTHON:-}" ]; then
+  py="$PARALLAX_PYTHON"
+elif [ -x "$root/.venv/bin/python" ] && "$root/.venv/bin/python" -c "import numpy, scipy" >/dev/null 2>&1; then
+  py="$root/.venv/bin/python"
+elif python3 -c 'import numpy, scipy' >/dev/null 2>&1; then
+  py=python3
+else
+  "$root/replay" verify >/dev/null
+  py="$root/.venv/bin/python"
+fi
+export PYTHONPATH="$root/src:$root"
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+make -C "$root" --silent all
+exec "$py" -B -P -m field.commands "$@"

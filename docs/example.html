@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Array evidence · Parallax Q65</title>
+<style>
+/* The same 1088px span carries 4 × 263 + 3 × 12 or 2 × 538 + 12. */
+:root{--paper:#f2f4f7;--ink:#15181b;--soft:#5c6168;--line:#e1e5e9;--grid:#eef0f3;--blue:#1d5fbf;--wash:#edf0f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;line-height:1.25;color:inherit}
+button,select{background:white;border:1px solid #cdd1d6;border-radius:6px;height:34px;padding:0 12px;cursor:pointer}
+button:hover{border-color:#777c82}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:default;color:var(--soft)}
+main,.head{width:min(1088px,calc(100% - 48px));margin:auto}
+header{height:48px;border-bottom:1px solid #d9dfe5}
+.head,.row,.tools,.control,.brand{display:flex;align-items:center;gap:12px}
+.head,.row{justify-content:space-between}
+.head{height:100%}
+.brand{font-size:16px;font-weight:600;gap:9px;letter-spacing:-.025em}
+.brand svg{width:29px;height:26px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round}
+.scope{color:var(--soft);font-size:13px;font-weight:400;margin-left:5px}
+main{padding:30px 0 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;font-weight:600;line-height:1.24;letter-spacing:-.02em}
+h2{font-size:16px;font-weight:600;line-height:1.32}
+h3{font-size:14px;font-weight:600}
+p,.hint{color:var(--soft)}
+p{margin-top:5px}
+.hint,small,dt{font-size:12px;color:var(--soft)}
+.export{color:white;background:#191c1e;border-color:#191c1e}
+.export:hover{background:#353a3e}
+#notice{padding:8px 12px;margin:16px 0 12px;border:1px solid #e7d7aa;border-radius:6px;background:#fffbeb;color:#80420f;font-size:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.box{background:white;border:1px solid var(--line);border-radius:8px;min-width:0}
+.metric{padding:14px 18px}
+.metric strong{font-weight:550;font-size:21px;line-height:1.38;display:block}
+.metric:first-child strong{font-size:28px;line-height:1.04}
+.metric .hint{display:block;margin-bottom:6px}
+.metric small{font-size:13px;font-weight:400}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}
+.chart{padding:17px 18px 13px}
+.key{display:flex;gap:11px;flex-wrap:wrap;font-size:12px;color:var(--soft);padding:9px 0}
+.key span{display:inline-flex;align-items:center;gap:5px}
+i{display:inline-block;width:9px;height:9px;background:#e7eaee}
+.a{background:var(--blue)}.b{background:#8db7eb}.p{background:#535a62}
+.gap{background:white;border:1px solid #babfc6}
+.plot{display:grid;gap:0;margin-top:2px}
+.track{display:grid;grid-template-columns:59px minmax(0,1fr);align-items:center;border:0;border-radius:3px;padding:0 3px;text-align:left;height:25px;width:100%;color:#41474d;font-size:12px}
+.track:hover,.track[aria-pressed="true"]{color:var(--ink);background:#f0f2f4}
+.track[aria-pressed="true"]{font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(85,minmax(0,1fr));gap:1px}
+.strip i{height:13px;width:auto}
+.alignplot,.scale{position:relative;display:block;width:100%}
+.alignplot{height:100%}
+.tick{position:absolute;height:100%;border-left:1px solid #e3e7ec}
+.measure{position:absolute;top:calc(50% - 1px);height:2px;background:#acb4bd}
+.from,.to{position:absolute;width:8px;height:8px;top:calc(50% - 4px);margin-left:-4px;border-radius:50%;background:#fff;border:1.5px solid #606975}
+.to{background:var(--blue);border-color:var(--blue)}
+.key .from,.key .to{position:static;margin-left:0}
+.scale{display:flex;justify-content:space-between;color:#646970;margin:6px 0 0 62px;width:calc(100% - 65px);font-size:12px}
+.choice{display:flex;align-items:center;gap:4px}
+.choice button{height:28px;padding:0 8px;border:0;color:#515862;font-size:12px}
+.choice button[aria-pressed="true"]{background:#e8ebef;color:#16191b}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+td,th{padding:8px 9px;border-top:1px solid var(--grid);font-weight:400;white-space:nowrap}
+th{text-align:right;color:var(--soft);font-size:12px;border-top:0}
+td:first-child,th:first-child{text-align:left;padding-left:18px}
+td:last-child,th:last-child{padding-right:18px}
+tbody button{font-weight:550;height:auto;border:0;padding:0;background:none}
+tbody tr{cursor:pointer}
+tbody tr:hover{outline:1px solid #c2c8cf;outline-offset:-2px}
+tbody tr.chosen{background:#f1f3f5}
+.tableTop{padding:14px 18px 5px}
+.sort{height:auto;padding:0;border:0;color:var(--soft)}
+.wrap{overflow:auto;max-width:100%}
+.controls{display:flex;align-items:center;gap:8px}
+input{height:32px;width:164px;border:1px solid #cdd1d7;border-radius:6px;padding:0 10px}
+input::placeholder{color:#60666d}
+.warning{color:#884511}
+#detail{border-top:1px solid var(--line);padding:16px 18px}
+#detail p{max-width:88ch;font-size:13px}
+#deletion{margin-top:12px;padding:16px 18px}
+#deletion .row{flex-wrap:wrap}
+#deletion .row p{margin:0}
+#deletion h2{margin:0}
+.eraseGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;margin-top:12px}
+#lossbars{display:grid;align-items:end;height:83px;grid-template-columns:repeat(65,minmax(0,1fr));gap:1px;background:var(--grid);border-bottom:1px solid var(--line)}
+#lossbars i{background:#b3bbc5}
+#lossbars i.pass{background:#719ed3}
+#lossbars i.selected{background:#17212b;box-shadow:0 0 0 1px #17212b}
+#remove{accent-color:var(--blue);cursor:pointer;margin:0;width:100%;padding:0}
+#lossstate{font-size:17px;font-weight:600}
+.compareButtons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.compareButtons button{font-size:13px}
+@media(max-width:760px){.eraseGrid{grid-template-columns:1fr;gap:12px}#deletion{padding:14px}}
+details{margin-top:12px;padding:14px 18px}
+summary{font-weight:550;cursor:pointer}
+details p{max-width:87ch}
+code{font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:normal}
+#payload{margin:8px 0}
+.foot{margin-top:14px;line-height:1.6;color:var(--soft);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:890px){main,.head{width:calc(100% - 32px)}.metric{padding:12px}.chart{padding:14px 12px}.scope{display:none}.strip{gap:.5px}.track{grid-template-columns:50px minmax(0,1fr)}.scale{margin-left:53px;width:calc(100% - 56px)}.key{gap:8px}.chart h2{font-size:14px}.chart .row{gap:4px}.track{font-size:11.8px}.metric strong{font-size:18px}.metric:first-child strong{font-size:24px}td,th{padding:8px 5px;font-size:12px}.choice button{padding:0 6px}}
+@media(max-width:760px){.charts{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{align-items:start}.intro>button{flex:none}main{padding-top:22px}h1{font-size:21px}.metric{padding:12px 14px}.chart{padding:14px}button,input,.choice button{min-height:44px}.chart .row{flex-wrap:wrap}.track{min-height:44px;font-size:13px}.tableTop{flex-wrap:wrap}.head .hint{max-width:135px;text-align:right}.chart h2{font-size:16px}.strip{gap:.7px}.wrap{overflow:visible}table,tbody,td{display:block}thead{display:none}tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px;border-top:1px solid var(--grid)}td{border:0;padding:4px 6px;font-size:14px;text-align:right}td:before{content:attr(data-label);display:block;font-size:12px;color:var(--soft)}td:first-child{grid-column:1/-1;padding:0 6px;font-size:14px}td:first-child:before{display:none}td:last-child{padding-right:6px}td:first-child button{min-height:36px;width:100%;text-align:left}#detail p{font-size:14px}.row.intro{display:block}.intro button{margin-top:12px}.choice button{font-size:13px;padding:0 6px}#clear{min-height:44px}#filter{width:154px}}
+@media print{.export,.controls,.choice{display:none}body{background:white}main{padding:8px 0}.box{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M2 7a13 13 0 0 0 26 0M6 7a9 9 0 0 0 18 0M15 8v15M10 23h10"/><circle cx="15" cy="5" r="2"/></svg>Parallax<span class="scope">Receiver report</span></div><span class="hint">Q65-120B · One transmission</span></div></header>
+<main>
+<div class="row intro"><div><h1 id="verdict">Array evidence</h1><p id="finding">One 120-second receiver window per radio.</p></div><button class="export" id="export" hidden>Save evidence</button></div>
+<div id="notice" hidden></div>
+<div class="grid" id="metrics"></div>
+<div class="charts">
+<section class="chart box"><h2>85 symbol intervals</h2><div id="legend" class="key"></div><div class="plot" id="symbol"></div><div class="scale"><span>0 s</span><span>28.3</span><span>56.7</span><span>85.0</span><span>113.3 s</span></div></section>
+<section class="chart box"><div class="row"><h2>Alignment</h2><div id="choice" class="choice"></div></div><div class="key" id="alignLegend"></div><div class="plot" id="aligned"></div><div class="scale" id="ticks"></div></section>
+</div>
+<section class="box"><div class="row tableTop"><h2>Station evidence</h2><div id="controls" class="controls" hidden><label for="filter" class="hint">Find a radio</label><input type="search" placeholder="Radio 01" id="filter"></div></div>
+<div class="wrap"><table><thead id="columns"></thead><tbody id="items"></tbody></table></div>
+<div id="detail" aria-live="polite">Select a station to inspect its evidence.</div>
+</section>
+<section class="box" id="deletion" hidden>
+<div class="row"><h2>How many tones can the evidence lose?</h2><p id="limit"></p></div>
+<p id="lossnote">The test removes the most helpful frequencies separately at each radio. The word, timing and noise scale stay fixed. Moving the slider cannot change the recorded decision.</p>
+<div class="eraseGrid">
+<div>
+<div class="row"><label for="remove">Up to <output for="remove" id="dropped"></output> per radio</label><span class="hint">Worst remaining order score</span></div>
+<div id="lossbars" aria-hidden="true"></div>
+<input id="remove" type="range" min="0" max="64" value="3" step="1" aria-describedby="lossnote">
+<div class="row hint"><span>0</span><span>64 tones</span></div>
+</div>
+<div>
+<div aria-live="polite"><strong id="lossstate"></strong><p id="support"></p><p id="localtest"></p></div>
+<div class="compareButtons"><button type="button" id="firstFail">First failure</button><button type="button" id="actual">Reset to 3</button></div>
+</div>
+</div>
+</section>
+<details id="verification" hidden><summary>Payload and verification</summary><div id="payload"></div></details>
+<p class="foot" id="foot">Offline snapshot. No receiver files are embedded.</p>
+</main>
+<script type="application/json" id="data">{"status":"recovered","bits":"11111011000001111011111100001111101010100100001011111010100011010000101110011","text":null,"checks":{"crc12":[46,31],"reencoded":true,"packets":7,"bytes":57344,"unique_verified_proposals":542,"attempts":362,"assignments":4819188},"score":230.38390979877835,"margin":166.64341404965705,"supported":1,"local_only_recovered":false,"joint_recovered":false,"local_only_same":false,"joint_same":false,"shared_same":false,"lattice_same":true,"fixed_same":false,"data_search":{"peaks":[{"offset_s":1.1666666666666667,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571,"overlap":83.06788590886936},{"offset_s":-0.16666666666666666,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571,"overlap":58.31776144856593}],"alias_count":24},"stations":[{"index":0,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":0.8333333333333334,"frequency_hz":0.75,"drift_hz_s":0.0,"pilot":6.7832},"guided":{"offset_s":-0.16666666666666666,"frequency_hz":-4.125,"drift_hz_s":-0.006696428571428571},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":32.825194602836035,"vote":32.6267436641122,"alignment_mass":0.9999999999999993,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":1.1666666666666667,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pdbddddapddppapdbaaddppdbppddaddpbpddpbddddbbpdddpaadapdbddpdpbbbpdapadddpbpdbddddddp","packet_sha256":"81e8ee79462ef381956c44b0b7ad79ecc3a6a65a4ed9a71c914eb739702e2145"},{"index":1,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":-0.3333333333333333,"frequency_hz":-5.625,"drift_hz_s":0.006696428571428571,"pilot":5.0948},"guided":{"offset_s":0.0,"frequency_hz":-3.75,"drift_hz_s":-0.006696428571428571},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":30.713126918158054,"vote":30.514675979434227,"alignment_mass":0.9999999999999962,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":1.1666666666666667,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pdadbdbdpddppbpddadbdppddppddabdpbpaapdddddddpdaapddbbpadbdpbpddbpddpbbddpdpddabddbbp","packet_sha256":"a5e538525b54badb79cfcbb06afe70a4a554340d50b5d60a4126d022e70e1fd9"},{"index":2,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":-0.3333333333333333,"frequency_hz":-3.1875,"drift_hz_s":0.006696428571428571,"pilot":9.4276},"guided":{"offset_s":-0.3333333333333333,"frequency_hz":-3.1875,"drift_hz_s":0.006696428571428571},"solo":false,"omit_recovered":true,"issues":[],"evidence":43.02651552858453,"vote":42.828064589860695,"alignment_mass":1.0,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":1.1666666666666667,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pdddbddapddppdpabbbadppaappdbddapdpddpdbbdddapddbpdddbpadbapdpbadpbdpaadbpbpadddddddp","packet_sha256":"059dd2ef4a6e8f79bcbb5a9136791cf46996370d3fb22300c168b6fb0a3a7b64"},{"index":3,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":-1.8333333333333333,"frequency_hz":7.875,"drift_hz_s":0.006696428571428571,"pilot":4.7374},"guided":{"offset_s":0.0,"frequency_hz":-3.75,"drift_hz_s":-0.006696428571428571},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":50.836455314062604,"vote":43.0,"alignment_mass":1.0,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":1.1666666666666667,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"paadddddpddppdpaadabbppddppaabadpdpdbpdddadddpbdbpddbdpbbadpapdddpddpdbaapdpdabdadbdp","packet_sha256":"78f3a75ebc568a645510fa0fe4cdc1f02378d93ca0c06bcb99c1e3373f7de1a8"},{"index":4,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":-1.5,"frequency_hz":8.625,"drift_hz_s":-0.013392857142857142,"pilot":4.093},"guided":{"offset_s":0.6666666666666666,"frequency_hz":-4.3125,"drift_hz_s":-0.013392857142857142},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":20.791733561074878,"vote":20.593282622556025,"alignment_mass":0.9999999999167537,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":1.1666666666666667,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pddbbddapbdppdpdddbadppddppbddbapdpadpdbdabddpdddpddddpdddbpdpdadpdbpbddapdpdbdbddbdp","packet_sha256":"1116720cb8fb4604ab22d6a1575d2e8bf635d4a485886aa20834fec30ec0584b"},{"index":5,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":-1.0,"frequency_hz":4.3125,"drift_hz_s":-0.013392857142857142,"pilot":6.8112},"guided":{"offset_s":0.6666666666666666,"frequency_hz":-4.125,"drift_hz_s":-0.013392857142857142},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":18.019593878260746,"vote":17.821142942815207,"alignment_mass":0.9999999940607651,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":1.1666666666666667,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pbddddddpddppdpdbdbdappddppbbbddpdpdbpddddddbpbbbpbaddpddbbpdpdbbpddpadbdpdpdddadbbap","packet_sha256":"6d103a30a6d127398db045b0e395f481fde86427b7411e859c68003c2169861b"},{"index":6,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":1.6666666666666667,"frequency_hz":-7.6875,"drift_hz_s":-0.006696428571428571,"pilot":5.7787},"guided":{"offset_s":0.6666666666666666,"frequency_hz":-4.3125,"drift_hz_s":-0.013392857142857142},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":47.93818931219372,"vote":43.0,"alignment_mass":1.0,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":1.1666666666666667,"frequency_hz":3.5625,"drift_hz_s":-0.006696428571428571},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pddddbdbpadppbpdadaadppdbppbddaapapddpbdaddddpdddpbaddpbbddpdpaaapddpddbapdpdddbadbdp","packet_sha256":"b82e520aab59ab521d1365fc3ecc281f1dc2d6dae48e834244220120e22ab380"}],"modulation":{"agreement":27.125020790375988,"support":7,"individual":[12.16045912852227,10.556969168779297,12.023974274578173,14.774261782468699,9.517720583826067,9.216134502967016,13.492461453617585],"passed":true},"format":"phase","diversity":{"budget":3,"agreement":20.146833015220334,"individual":[8.804332405363311,6.946606252292513,9.05024051020021,11.931431431571925,6.617504866161275,6.909116024580147,10.395739106804518],"support":7,"radius":14,"passed":true},"frequency_loss":{"array":[27.125020790375995,24.488336649979413,22.235195046348686,20.146833015220334,18.200262971846225,16.471102598942295,14.868797728969282,13.380028421015862,11.987861564217491,10.765866080687134,9.593278643050944,8.497541777914723,7.457537652628149,6.4867045534091865,5.562734768429654,4.7246234889049115,3.970018970873772,3.2893842861169107,2.6687111136858364,2.0718094894693557,1.5325911827215877,1.061449301854252,0.6221207737129874,0.2131587718407864,-0.14227656605840153,-0.4394388735785258,-0.6976489069930203,-0.9361328408478782,-1.116217605090174,-1.2569965898912445,-1.3717472040236265,-1.4539472433383223,-1.4991702276859762,-1.5157512251076943,-1.5295107464342954,-1.5333830474060752,-1.535678111759442,-1.5372026585017302,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235,-1.5374426946625235],"stations":[[12.160459128522268,10.949628117862193,9.860226103116126,8.804332405363311,7.924166516810644,7.072107137857216,6.273063485958477,5.516003444775056,4.82649843823537,4.350844069113917,3.930631397491812,3.517008562063643,3.1213127244514176,2.730179044592674,2.3566088115236576,1.9911921239102655,1.7304910888848457,1.504507372583185,1.2974195751931341,1.0957235538436116,0.899441643795878,0.714317365438461,0.5341715668064446,0.36675736730834607,0.2017880692034817,0.04712125112173241,-0.10331555788876563,-0.23449162643010377,-0.3296564535278989,-0.40878211887314103,-0.46098150004491756,-0.5022905503353334,-0.5300568021759633,-0.5381100654531857,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645,-0.5455313445141645],[10.556969168779295,9.172167021424094,7.957001106126649,6.946606252292513,6.0974453772740285,5.500768115918238,4.920745857658605,4.378499632560798,3.904864706560459,3.5209962187104833,3.150195500425584,2.8004144345789497,2.4545716722583526,2.1530710289116244,1.8717568553455066,1.594273714455645,1.3413954743745125,1.1113217806366142,0.8962284906299856,0.6908970739724049,0.49973796346916516,0.3122910983555765,0.15557011438011842,-0.0010289368283273614,-0.14124872742214353,-0.266262039015173,-0.3679216289796297,-0.45929278980822213,-0.5328221137921684,-0.6026244447352036,-0.6440864649776443,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062,-0.6509150581481062],[12.023974274578174,10.75344950646943,9.880335434287607,9.05024051020021,8.238487368012608,7.44832925266107,6.667309502738771,5.9582888025103715,5.273597349186026,4.613875656363118,3.9767393364126353,3.400041630879568,2.8740194212615027,2.399211627993395,1.9321508569767762,1.51153587192148,1.15832653085147,0.8403786567981385,0.5424318638774182,0.2639332105990101,0.034404618451510126,-0.14673340166518975,-0.29834851660137074,-0.4403958331597716,-0.5416965119843545,-0.6145681183243129,-0.6775103440248158,-0.7369085681527382,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814,-0.7458776413928814],[14.7742617824687,13.804371367758279,12.86026820881861,11.931431431571925,11.012192788321997,10.095024722653388,9.188117233841808,8.303060328984529,7.506128206033886,6.7295244691602205,5.981516733028967,5.2744523034199995,4.632150052242478,4.0792613022030375,3.5484122625830157,3.0368703044770196,2.54641453225038,2.10326656283796,1.7495761240848944,1.396215336208925,1.0436376774755967,0.7759271962784243,0.5253595925464254,0.28744172620118336,0.09177550605758782,-0.055053705667709577,-0.15294959089144106,-0.24989474800349784,-0.3274024337170427,-0.4016589963273282,-0.4718301310556635,-0.5413565085460902,-0.5768137536223885,-0.5876418124809705,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146,-0.5982150172400146],[9.517720583826069,8.491179382055858,7.541538954961259,6.617504866161275,5.74018111821094,5.030119614923998,4.325049123899285,3.7464320034759613,3.1787849712393137,2.6776922712457085,2.18811230544725,1.793620279348029,1.400684319617767,1.012659530469708,0.6545942829597218,0.44347434871665736,0.23563523475705464,0.06053117617588274,-0.10739272620653298,-0.24537547803322626,-0.3291624760496151,-0.4122085844598623,-0.4876285025441947,-0.5450493213283972,-0.5970179325295814,-0.6338221597714774,-0.6661458484029197,-0.6879056551702648,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124,-0.692865113300124],[9.216134502967016,8.333806933232776,7.601814489930891,6.909116024580147,6.2203733299648505,5.643792500799725,5.17474534934534,4.706460398528226,4.254353728392673,3.8982117878922433,3.548453692611606,3.2065355858736964,2.879662975082096,2.560068709763336,2.2652147358894448,1.9740338719198105,1.6951468380700956,1.4235696148138768,1.17671118087471,0.936430986167166,0.6966795163640731,0.4792204731909712,0.26408728586236674,0.06374016268546166,-0.12462381779139663,-0.2771994655961188,-0.4073183696204559,-0.533225731836786,-0.6468643604801134,-0.7545025241653455,-0.8580302755618993,-0.943172576000975,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703,-0.9844582445451703],[13.492461453617581,12.278879239444501,11.270111819627774,10.395739106804518,9.542049111308145,8.768559858597675,8.170028846284575,7.612228641917639,7.073268979368661,6.547156992353419,6.033455593713985,5.520220574286805,5.020370077260356,4.527816235154983,4.055223384836191,3.612160124376028,3.1885453652141225,2.8067121200211886,2.4318990433653123,2.0577147568635517,1.7301871071162374,1.4350172780370645,1.143714313196543,0.8754792631825252,0.6469549222498251,0.4405857536274736,0.2396058695039232,0.04959001851576429,-0.11777506807395023,-0.21361612297062918,-0.29367242623896406,-0.3403163304409378,-0.37244925919532046,-0.40195495382188096,-0.4242844020907094,-0.4352517794740814,-0.4417520068752918,-0.44606992523523303,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853,-0.44674977093427853]]},"simulation_check":"77 of 77 bits","simulation":"pilotless"}</script>
+<script>
+// Render only the sealed evidence, with no network requests or dynamic HTML.
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const d = JSON.parse(get("data").textContent);
+  const rows = d.stations, n = rows.length, ok = Boolean(d.bits);
+  // Display the exact two-digit packet number used on disk.
+  const radio = r => "Radio " + String(r.index + 1).padStart(2, "0");
+  const count = f => rows.filter(f).length;
+  const num = (v, precision = 1) => v == null ? "—" : v.toFixed(precision).replace("-", "−");
+  const unit = (v, suffix, precision) => v == null ? "—" : num(v, precision) + " " + suffix;
+  const chosen = r => r.selected || r.guided;
+  const occurrences = (s, c) => s.split(c).length - 1;
+  const make = (tag, text, css) => {
+    const el = document.createElement(tag);
+    if (text != null) el.textContent = text;
+    if (css) el.className = css;
+    return el;
+  };
+  const button = (label, action, cls) => {
+    const el = make("button", label, cls);
+    el.type = "button";
+    el.addEventListener("click", action);
+    return el;
+  };
+  const status = {
+    recovered: "Common word recovered",
+    "conflicting messages": "Conflicting messages",
+    "insufficient support": "Insufficient support",
+    "insufficient modulation": "Too little evidence of changing tones",
+    "insufficient frequency diversity": "Evidence depends on too few frequencies",
+    "ambiguous list": "Two candidates too close"
+  };
+  const why = {
+    "conflicting messages": "The radios disagree. No common payload was released.",
+    "insufficient support": "The array score or station count fell short. No payload was released.",
+    "insufficient modulation": "The candidate did not distinguish ordered data from a persistent line. No payload was released.",
+    "insufficient frequency diversity": "Removing up to three helpful frequencies per radio left too little ordered evidence. No payload was released.",
+    "ambiguous list": "The best two word scores are less than 10 units apart. No payload was released."
+  };
+  const agreeing = count(r => r.vote >= 3);
+  const drops = count(r => r.omitted_same);
+  const solo = count(r => r.solo);
+  get("verdict").textContent = status[d.status];
+  get("finding").textContent = ok ?
+    agreeing + " of " + n + " radios support the same 77 bits. The checksum and independent encoder agree." :
+    why[d.status];
+  get("notice").textContent = (d.simulation ? "Simulated " + d.simulation + " example. " : "Field receiver. ") +
+    (d.simulation_check === "77 of 77 bits" ? "All 77 bits match the generated word. " : "") +
+    "This receiver score alone cannot establish a sky detection.";
+  get("notice").hidden = false;
+  if (d.replication) {
+    const t = d.replication, m = t.comparison;
+    const match = t.mismatches.length ? "Different fields · " + t.mismatches.join(", ") :
+      "All published measurements reproduced.";
+    const actual = m.menu_near == null ?
+      (ok ? "False release on a control." : "Control with no common target.") :
+      (m.exact ? "All 77 injected bits matched." : ok ? "Wrong word." : "Missed the injected word.");
+    get("notice").textContent = "Public trial " + t.case +
+      " · Recorded noise, simulated test. Frozen field receiver before interference safeguards. " +
+      actual + " " + match + " This is not a Venus reception.";
+    if (m.exact) get("finding").textContent += m.strict_network_only ?
+      " No raw or packet solo vetoed this network-only result." :
+      " An individual radio triggered the solo veto.";
+  }
+  function metric(label, value) {
+    const box = make("div", null, "metric box");
+    box.append(make("span", label, "hint"), make("strong", value));
+    get("metrics").append(box);
+  }
+  metric("Best array score", num(d.score));
+  metric("Solo decodes", solo + " of " + n);
+  if (ok) metric("Same word after omission", drops + " of " + n);
+  else metric("Verified candidates", d.checks.unique_verified_proposals.toLocaleString("en-US"));
+  metric("Total transfer", d.checks.bytes / 1024 + " KiB");
+  const symbols = {p: "Pilot slot", d: ok ? "Below fifth" : "Data", "-": "Gap"};
+  if (ok) Object.assign(symbols, {a: "First choice", b: "Ranks 2–5"});
+  function key(id, cls, title) {
+    const k = make("span");
+    k.append(make("i", null, cls), title);
+    get(id).append(k);
+  }
+  for (const k of (ok ? "abdp-" : "dp-")) key("legend", k === "-" ? "gap" : k, symbols[k]);
+  key("alignLegend", "from", "First local peak");
+  key("alignLegend", "to", ok ? "Selected for word" : d.modulation ? "Tested peak" : "Guided by peers");
+  let active = 0, order = 0, direction = 1;
+  const curve = ok && d.frequency_loss;
+  const loss = get("remove");
+  const columns = [];
+  function showLoss(value) {
+    if (!curve) return;
+    const selected = Number(value);
+    loss.value = String(selected);
+    const passing = selected <= d.diversity.radius;
+    const word = selected === 1 ? " tone" : " tones";
+    const sites = curve.stations.filter(x => x[selected] >= 1.5).length;
+    get("dropped").textContent = selected + word;
+    loss.setAttribute("aria-valuetext", selected + word + " per radio");
+    get("lossstate").textContent = (passing ? "Pass" : "Fail") + " · " +
+      num(curve.array[selected], 2) + " against 5 required";
+    get("support").textContent = sites + " of " + n +
+      " radios reach 1.5 individually. At least two must reach it.";
+    get("localtest").textContent = radio(rows[active]) + " scores " +
+      num(curve.stations[active][selected], 2) + " after these removals.";
+    columns.forEach((item, i) => item.classList.toggle("selected", i === selected));
+  }
+  if (curve) {
+    get("deletion").hidden = false;
+    get("limit").textContent = "Passes through " + d.diversity.radius + " frequencies per radio";
+    const top = Math.max(5, curve.array[0]);
+    curve.array.forEach((x, i) => {
+      const bar = make("i", null, i <= d.diversity.radius ? "pass" : "");
+      bar.style.height = Math.max(2, 100 * x / top) + "%";
+      columns.push(bar);
+      get("lossbars").append(bar);
+    });
+    get("firstFail").addEventListener("click", () => showLoss(d.diversity.radius + 1));
+    get("actual").addEventListener("click", () => showLoss(d.diversity.budget));
+    loss.addEventListener("input", () => showLoss(loss.value));
+    showLoss(d.diversity.budget);
+  }
+  const visible = r => radio(r).toLowerCase().includes(get("filter").value.trim().toLowerCase());
+  const select = i => {
+    if (!visible(rows[i])) {
+      get("filter").value = "";
+      table();
+    }
+    active = i;
+    highlight();
+  };
+  const track = (r, label) => {
+    const el = button(radio(r), () => select(r.index), "track");
+    el.setAttribute("aria-label", radio(r) + ", " + label);
+    el.setAttribute("aria-controls", "detail");
+    el.dataset.index = r.index;
+    return el;
+  };
+  for (const r of rows) {
+    const counts = Object.keys(symbols).map(c => occurrences(r.slots, c) + " " + symbols[c].toLowerCase());
+    const row = track(r, counts.join(", "));
+    const strip = make("span", null, "strip");
+    strip.setAttribute("aria-hidden", "true");
+    Array.from(r.slots).forEach((c, i) => {
+      const block = make("i", null, c === "-" ? "gap" : c);
+      block.title = "Slot " + (i + 1) + " · " + symbols[c];
+      strip.append(block);
+    });
+    row.append(strip);
+    get("symbol").append(row);
+  }
+  const axes = [
+    ["Frequency", "frequency_hz", 9, "Hz", 3],
+    ["Time", "offset_s", 2, "s", 3],
+    ["Drift", "drift_hz_s", 0.014, "Hz/s", 4]
+  ];
+  const tabs = axes.map(([label], i) => button(label, () => plot(i)));
+  get("choice").append(...tabs);
+  function plot(i) {
+    const [,prop,extent,suffix,precision] = axes[i];
+    tabs.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    get("aligned").replaceChildren();
+    get("ticks").replaceChildren();
+    for (let tick = -2; tick <= 2; ++tick) {
+      const v = extent * tick / 2;
+      const s = (v < 0 ? "−" : "") + Number(Math.abs(v).toFixed(3));
+      get("ticks").append(make("span", s + (tick === 2 ? " " + suffix : "")));
+    }
+    const pos = v => 50 + v * 50 / extent;
+    for (const r of rows) {
+      const x = r.local[prop], y = chosen(r)[prop];
+      const label = unit(x, suffix, precision) + " to " + unit(y, suffix, precision);
+      const el = track(r, label);
+      el.title = label;
+      const chart = make("span", null, "alignplot");
+      const mark = (cls, left, width) => {
+        const m = make("span", null, cls);
+        m.style.left = left + "%";
+        if (width != null) m.style.width = width + "%";
+        chart.append(m);
+      };
+      [0, 25, 50, 75, 100].forEach(v => mark("tick", v));
+      mark("measure", pos(Math.min(x, y)), Math.abs(pos(y) - pos(x)));
+      mark("from", pos(x));
+      mark("to", pos(y));
+      el.append(chart);
+      get("aligned").append(el);
+    }
+    highlight();
+  }
+  const soloStatus = r => !r.solo ? "None" : !ok ? "Decoded" : r.solo_same ? "Same" : "Other";
+  const omission = r => !r.omit_recovered ? "No word" : !ok ? "Decoded" : r.omitted_same ? "Same" : "Other";
+  const cols = [
+    ["Station", r => r.index, radio],
+    ["Live time", r => r.live_fraction, r => unit(120 * r.live_fraction, "s")],
+    ["Time error", r => chosen(r).offset_s, r => unit(chosen(r).offset_s, "s", 3)],
+    ["Carrier error", r => chosen(r).frequency_hz, r => unit(chosen(r).frequency_hz, "Hz", 3)],
+    ...(ok ? [["Vote", r => r.vote, r => num(r.vote)]] : [["Pilot score", r => r.local.pilot, r => num(r.local.pilot)]]),
+    ["Solo", soloStatus, soloStatus],
+    ["Without it", omission, omission]
+  ];
+  const head = make("tr");
+  const headers = cols.map(([title], i) => {
+    const th = make("th");
+    const b = button(title, () => {
+      direction = order === i ? -direction : 1;
+      order = i;
+      table();
+      highlight();
+    }, "sort");
+    th.append(b);
+    head.append(th);
+    return [th, b];
+  });
+  get("columns").append(head);
+  function table() {
+    headers.forEach(([th, b], i) => {
+      th.setAttribute("aria-sort", order !== i ? "none" : direction === 1 ? "ascending" : "descending");
+      b.textContent = cols[i][0] + (i === order ? direction === 1 ? " ↑" : " ↓" : "");
+    });
+    const accessor = cols[order][1];
+    const matches = rows.filter(visible).sort((a, b) => {
+      const x = accessor(a), y = accessor(b);
+      return direction * (x < y ? -1 : x > y ? 1 : 0) || a.index - b.index;
+    });
+    get("items").replaceChildren();
+    for (const r of matches) {
+      const tr = make("tr");
+      tr.dataset.index = r.index;
+      tr.addEventListener("click", () => select(r.index));
+      cols.forEach(([title, , render], j) => {
+        const td = make("td");
+        td.dataset.label = title;
+        if (j === 0) {
+          const btn = button(render(r), () => select(r.index));
+          btn.setAttribute("aria-controls", "detail");
+          td.append(btn);
+        } else td.textContent = render(r);
+        if (td.textContent === "Other" || (title === "Vote" && r.vote < 0)) td.className = "warning";
+        tr.append(td);
+      });
+      get("items").append(tr);
+    }
+    if (!visible(rows[active])) active = matches.length ? matches[0].index : 0;
+  }
+  function highlight() {
+    const r = rows[active], found = visible(r);
+    if (curve) {
+      showLoss(loss.value);
+      get("localtest").hidden = !found;
+    }
+    document.querySelectorAll("[data-index]").forEach(t => {
+      const current = found && Number(t.dataset.index) === active;
+      if (t.tagName === "BUTTON") t.setAttribute("aria-pressed", String(current));
+      else t.classList.toggle("chosen", current);
+    });
+    const panel = get("detail");
+    if (!found) {
+      panel.replaceChildren(make("p", "No matching radios. Clear the search to see every station."));
+      return;
+    }
+    const z = chosen(r);
+    panel.replaceChildren(make("h3", radio(r) + " · " + (r.issues.join(" · ") || "No flags")));
+    const fmt = x => unit(x.offset_s, "s", 3) + ", " + unit(x.frequency_hz, "Hz", 3) +
+      " and " + unit(x.drift_hz_s, "Hz/s", 4);
+    panel.append(make("p", "The first local peak was at " + fmt(r.local) + ". " +
+      (ok ? "The recovered word favors " : d.modulation ? "The vetoed track was at " : "The other stations suggest ") + fmt(z) + "."));
+    if (ok) {
+      const ranks = occurrences(r.slots, "a") + occurrences(r.slots, "b");
+      const exposure = ranks + occurrences(r.slots, "d");
+      panel.append(make("p", "The recovered tone ranked in the top five in " + ranks + " of " + exposure +
+        " usable data slots. This radio contributed " + num(r.vote) + " points from " + num(r.evidence) +
+        " units of log evidence."));
+      const witness = r.omitted_same ?
+        "The others found the same word. " + Math.round(r.witness_p * 1024 - 1) +
+        " of 1,023 scrambled tone sequences scored at least as well on this radio." :
+        "The remaining array did not confirm this word on its own.";
+      panel.append(make("p", witness + " This check does not contribute a vote."));
+    } else {
+      panel.append(make("p", "No word was accepted. The chart shows pilot positions, data coverage and gaps only."));
+    }
+    if (d.replication) {
+      const a = d.replication.station_checks[r.index];
+      const describe = key => {
+        if (a[key+"_release"]) return "accepted a word";
+        if (a[key+"_convergence"]) return "converged on a valid proposal";
+        if (a[key+"_target_listed"]) return "listed the target without accepting it";
+        return a[key+"_target_listed"] == null ? "did not accept a word" : "never listed the target";
+      };
+      panel.append(make("p", "The full-precision radio " + describe("raw") +
+        ". Its packet alone " + describe("packet") + "."));
+      if (a.local_menu_near != null) {
+        panel.append(make("p", (a.local_menu_near ? "A local pilot solution was" : "No local pilot solution was") +
+          " within ⅓ s and 0.6 Hz of the injected track. The evaluator checked this after decoding."));
+      }
+    }
+    if (r.packet_sha256) panel.append(make("p","Packet receipt · " + r.packet_sha256.slice(0,16) + "…"));
+  }
+  get("filter").addEventListener("input", () => { table(); highlight(); });
+  get("controls").hidden = false;
+  table();
+  plot(0);
+  const check = get("verification");
+  check.hidden = false;
+  if (ok) {
+    get("payload").append(make("p",
+      (d.fixed_same ? "Fixing one local alignment recovered the same word. " : "A single fixed alignment did not recover this word. ") +
+      (d.lattice_same ? "The data-only search recovered it." : "The data-only search did not independently return it.")));
+    if (d.text) get("payload").append(make("h3", d.text));
+    get("payload").append(make("code", d.bits), make("p",
+      "Both encoders agree on the 63 transmitted symbols. The 12 checksum bits form the two six-bit values " +
+      d.checks.crc12.join(" and ") + "."));
+  } else check.querySelector("summary").textContent = "Search and verification";
+  get("payload").append(make("p",
+    "The search produced " + d.checks.unique_verified_proposals.toLocaleString("en-US") +
+    " unique verified proposals. A common word needs a majority, at least 69 points and a lead of 10 over any runner-up. " +
+    (d.margin === null ? "There was no runner-up." : "The measured lead was " + num(d.margin) + ".")));
+  get("payload").append(make("p",
+    "The vote is a natural-log score. The receiver allows an absent signal and caps each contribution at 43. " +
+    "A vote of at least 3 counts as support. Omission reruns a smaller decoder using the remaining radios. " +
+    "The scrambled-tone comparison is a diagnostic and cannot measure the false-alarm rate of the search."));
+  if (d.modulation) {
+    const g = d.modulation;
+    get("payload").append(make("p", "The order of the data tones scored " + num(g.agreement) +
+       " against a threshold of 5. " + g.support +
+       " radios met the individual threshold of 1.5. At least two are required. This veto cannot increase the word score."));
+  }
+  if (d.diversity) {
+    const g = d.diversity;
+    get("payload").append(make("p", "Worst case after removing up to three tone frequencies per radio · " +
+      num(g.agreement, 2) + " for the array, " + g.support +
+      " radios at or above 1.5. This checks the selected order only. It does not rerun the decoder."));
+  }
+  get("foot").textContent = "All offsets are relative to the local model. Each radio supplied 8,192 bytes. " +
+    "This offline report contains derived measurements only.";
+  get("export").hidden = false;
+  get("export").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2) + "\n"], {type:"application/json"}));
+    const link = make("a");
+    link.href = url;
+    link.download = d.replication ? "witness.json" : "decision.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+
+</script>
+</body>
+</html>

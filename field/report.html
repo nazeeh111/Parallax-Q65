@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Array evidence · Parallax Q65</title>
+<style>
+/* The same 1088px span carries 4 × 263 + 3 × 12 or 2 × 538 + 12. */
+:root{--paper:#f2f4f7;--ink:#15181b;--soft:#5c6168;--line:#e1e5e9;--grid:#eef0f3;--blue:#1d5fbf;--wash:#edf0f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;line-height:1.25;color:inherit}
+button,select{background:white;border:1px solid #cdd1d6;border-radius:6px;height:34px;padding:0 12px;cursor:pointer}
+button:hover{border-color:#777c82}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:default;color:var(--soft)}
+main,.head{width:min(1088px,calc(100% - 48px));margin:auto}
+header{height:48px;border-bottom:1px solid #d9dfe5}
+.head,.row,.tools,.control,.brand{display:flex;align-items:center;gap:12px}
+.head,.row{justify-content:space-between}
+.head{height:100%}
+.brand{font-size:16px;font-weight:600;gap:9px;letter-spacing:-.025em}
+.brand svg{width:29px;height:26px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round}
+.scope{color:var(--soft);font-size:13px;font-weight:400;margin-left:5px}
+main{padding:30px 0 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;font-weight:600;line-height:1.24;letter-spacing:-.02em}
+h2{font-size:16px;font-weight:600;line-height:1.32}
+h3{font-size:14px;font-weight:600}
+p,.hint{color:var(--soft)}
+p{margin-top:5px}
+.hint,small,dt{font-size:12px;color:var(--soft)}
+.export{color:white;background:#191c1e;border-color:#191c1e}
+.export:hover{background:#353a3e}
+#notice{padding:8px 12px;margin:16px 0 12px;border:1px solid #e7d7aa;border-radius:6px;background:#fffbeb;color:#80420f;font-size:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.box{background:white;border:1px solid var(--line);border-radius:8px;min-width:0}
+.metric{padding:14px 18px}
+.metric strong{font-weight:550;font-size:21px;line-height:1.38;display:block}
+.metric:first-child strong{font-size:28px;line-height:1.04}
+.metric .hint{display:block;margin-bottom:6px}
+.metric small{font-size:13px;font-weight:400}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}
+.chart{padding:17px 18px 13px}
+.key{display:flex;gap:11px;flex-wrap:wrap;font-size:12px;color:var(--soft);padding:9px 0}
+.key span{display:inline-flex;align-items:center;gap:5px}
+i{display:inline-block;width:9px;height:9px;background:#e7eaee}
+.a{background:var(--blue)}.b{background:#8db7eb}.p{background:#535a62}
+.gap{background:white;border:1px solid #babfc6}
+.plot{display:grid;gap:0;margin-top:2px}
+.track{display:grid;grid-template-columns:59px minmax(0,1fr);align-items:center;border:0;border-radius:3px;padding:0 3px;text-align:left;height:25px;width:100%;color:#41474d;font-size:12px}
+.track:hover,.track[aria-pressed="true"]{color:var(--ink);background:#f0f2f4}
+.track[aria-pressed="true"]{font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(85,minmax(0,1fr));gap:1px}
+.strip i{height:13px;width:auto}
+.alignplot,.scale{position:relative;display:block;width:100%}
+.alignplot{height:100%}
+.tick{position:absolute;height:100%;border-left:1px solid #e3e7ec}
+.measure{position:absolute;top:calc(50% - 1px);height:2px;background:#acb4bd}
+.from,.to{position:absolute;width:8px;height:8px;top:calc(50% - 4px);margin-left:-4px;border-radius:50%;background:#fff;border:1.5px solid #606975}
+.to{background:var(--blue);border-color:var(--blue)}
+.key .from,.key .to{position:static;margin-left:0}
+.scale{display:flex;justify-content:space-between;color:#646970;margin:6px 0 0 62px;width:calc(100% - 65px);font-size:12px}
+.choice{display:flex;align-items:center;gap:4px}
+.choice button{height:28px;padding:0 8px;border:0;color:#515862;font-size:12px}
+.choice button[aria-pressed="true"]{background:#e8ebef;color:#16191b}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+td,th{padding:8px 9px;border-top:1px solid var(--grid);font-weight:400;white-space:nowrap}
+th{text-align:right;color:var(--soft);font-size:12px;border-top:0}
+td:first-child,th:first-child{text-align:left;padding-left:18px}
+td:last-child,th:last-child{padding-right:18px}
+tbody button{font-weight:550;height:auto;border:0;padding:0;background:none}
+tbody tr{cursor:pointer}
+tbody tr:hover{outline:1px solid #c2c8cf;outline-offset:-2px}
+tbody tr.chosen{background:#f1f3f5}
+.tableTop{padding:14px 18px 5px}
+.sort{height:auto;padding:0;border:0;color:var(--soft)}
+.wrap{overflow:auto;max-width:100%}
+.controls{display:flex;align-items:center;gap:8px}
+input{height:32px;width:164px;border:1px solid #cdd1d7;border-radius:6px;padding:0 10px}
+input::placeholder{color:#60666d}
+.warning{color:#884511}
+#detail{border-top:1px solid var(--line);padding:16px 18px}
+#detail p{max-width:88ch;font-size:13px}
+#deletion{margin-top:12px;padding:16px 18px}
+#deletion .row{flex-wrap:wrap}
+#deletion .row p{margin:0}
+#deletion h2{margin:0}
+.eraseGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;margin-top:12px}
+#lossbars{display:grid;align-items:end;height:83px;grid-template-columns:repeat(65,minmax(0,1fr));gap:1px;background:var(--grid);border-bottom:1px solid var(--line)}
+#lossbars i{background:#b3bbc5}
+#lossbars i.pass{background:#719ed3}
+#lossbars i.selected{background:#17212b;box-shadow:0 0 0 1px #17212b}
+#remove{accent-color:var(--blue);cursor:pointer;margin:0;width:100%;padding:0}
+#lossstate{font-size:17px;font-weight:600}
+.compareButtons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.compareButtons button{font-size:13px}
+@media(max-width:760px){.eraseGrid{grid-template-columns:1fr;gap:12px}#deletion{padding:14px}}
+details{margin-top:12px;padding:14px 18px}
+summary{font-weight:550;cursor:pointer}
+details p{max-width:87ch}
+code{font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:normal}
+#payload{margin:8px 0}
+.foot{margin-top:14px;line-height:1.6;color:var(--soft);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:890px){main,.head{width:calc(100% - 32px)}.metric{padding:12px}.chart{padding:14px 12px}.scope{display:none}.strip{gap:.5px}.track{grid-template-columns:50px minmax(0,1fr)}.scale{margin-left:53px;width:calc(100% - 56px)}.key{gap:8px}.chart h2{font-size:14px}.chart .row{gap:4px}.track{font-size:11.8px}.metric strong{font-size:18px}.metric:first-child strong{font-size:24px}td,th{padding:8px 5px;font-size:12px}.choice button{padding:0 6px}}
+@media(max-width:760px){.charts{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{align-items:start}.intro>button{flex:none}main{padding-top:22px}h1{font-size:21px}.metric{padding:12px 14px}.chart{padding:14px}button,input,.choice button{min-height:44px}.chart .row{flex-wrap:wrap}.track{min-height:44px;font-size:13px}.tableTop{flex-wrap:wrap}.head .hint{max-width:135px;text-align:right}.chart h2{font-size:16px}.strip{gap:.7px}.wrap{overflow:visible}table,tbody,td{display:block}thead{display:none}tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px;border-top:1px solid var(--grid)}td{border:0;padding:4px 6px;font-size:14px;text-align:right}td:before{content:attr(data-label);display:block;font-size:12px;color:var(--soft)}td:first-child{grid-column:1/-1;padding:0 6px;font-size:14px}td:first-child:before{display:none}td:last-child{padding-right:6px}td:first-child button{min-height:36px;width:100%;text-align:left}#detail p{font-size:14px}.row.intro{display:block}.intro button{margin-top:12px}.choice button{font-size:13px;padding:0 6px}#clear{min-height:44px}#filter{width:154px}}
+@media print{.export,.controls,.choice{display:none}body{background:white}main{padding:8px 0}.box{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M2 7a13 13 0 0 0 26 0M6 7a9 9 0 0 0 18 0M15 8v15M10 23h10"/><circle cx="15" cy="5" r="2"/></svg>Parallax<span class="scope">Receiver report</span></div><span class="hint">Q65-120B · One transmission</span></div></header>
+<main>
+<div class="row intro"><div><h1 id="verdict">Array evidence</h1><p id="finding">One 120-second receiver window per radio.</p></div><button class="export" id="export" hidden>Save evidence</button></div>
+<div id="notice" hidden></div>
+<div class="grid" id="metrics"></div>
+<div class="charts">
+<section class="chart box"><h2>85 symbol intervals</h2><div id="legend" class="key"></div><div class="plot" id="symbol"></div><div class="scale"><span>0 s</span><span>28.3</span><span>56.7</span><span>85.0</span><span>113.3 s</span></div></section>
+<section class="chart box"><div class="row"><h2>Alignment</h2><div id="choice" class="choice"></div></div><div class="key" id="alignLegend"></div><div class="plot" id="aligned"></div><div class="scale" id="ticks"></div></section>
+</div>
+<section class="box"><div class="row tableTop"><h2>Station evidence</h2><div id="controls" class="controls" hidden><label for="filter" class="hint">Find a radio</label><input type="search" placeholder="Radio 01" id="filter"></div></div>
+<div class="wrap"><table><thead id="columns"></thead><tbody id="items"></tbody></table></div>
+<div id="detail" aria-live="polite">Select a station to inspect its evidence.</div>
+</section>
+<section class="box" id="deletion" hidden>
+<div class="row"><h2>How many tones can the evidence lose?</h2><p id="limit"></p></div>
+<p id="lossnote">The test removes the most helpful frequencies separately at each radio. The word, timing and noise scale stay fixed. Moving the slider cannot change the recorded decision.</p>
+<div class="eraseGrid">
+<div>
+<div class="row"><label for="remove">Up to <output for="remove" id="dropped"></output> per radio</label><span class="hint">Worst remaining order score</span></div>
+<div id="lossbars" aria-hidden="true"></div>
+<input id="remove" type="range" min="0" max="64" value="3" step="1" aria-describedby="lossnote">
+<div class="row hint"><span>0</span><span>64 tones</span></div>
+</div>
+<div>
+<div aria-live="polite"><strong id="lossstate"></strong><p id="support"></p><p id="localtest"></p></div>
+<div class="compareButtons"><button type="button" id="firstFail">First failure</button><button type="button" id="actual">Reset to 3</button></div>
+</div>
+</div>
+</section>
+<details id="verification" hidden><summary>Payload and verification</summary><div id="payload"></div></details>
+<p class="foot" id="foot">Offline snapshot. No receiver files are embedded.</p>
+</main>
+<script type="application/json" id="data">__EVIDENCE__</script>
+<script>
+/*__BEHAVIOR__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Array evidence · Parallax Q65</title>
+<style>
+/* The same 1088px span carries 4 × 263 + 3 × 12 or 2 × 538 + 12. */
+:root{--paper:#f2f4f7;--ink:#15181b;--soft:#5c6168;--line:#e1e5e9;--grid:#eef0f3;--blue:#1d5fbf;--wash:#edf0f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;line-height:1.25;color:inherit}
+button,select{background:white;border:1px solid #cdd1d6;border-radius:6px;height:34px;padding:0 12px;cursor:pointer}
+button:hover{border-color:#777c82}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:default;color:var(--soft)}
+main,.head{width:min(1088px,calc(100% - 48px));margin:auto}
+header{height:48px;border-bottom:1px solid #d9dfe5}
+.head,.row,.tools,.control,.brand{display:flex;align-items:center;gap:12px}
+.head,.row{justify-content:space-between}
+.head{height:100%}
+.brand{font-size:16px;font-weight:600;gap:9px;letter-spacing:-.025em}
+.brand svg{width:29px;height:26px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round}
+.scope{color:var(--soft);font-size:13px;font-weight:400;margin-left:5px}
+main{padding:30px 0 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;font-weight:600;line-height:1.24;letter-spacing:-.02em}
+h2{font-size:16px;font-weight:600;line-height:1.32}
+h3{font-size:14px;font-weight:600}
+p,.hint{color:var(--soft)}
+p{margin-top:5px}
+.hint,small,dt{font-size:12px;color:var(--soft)}
+.export{color:white;background:#191c1e;border-color:#191c1e}
+.export:hover{background:#353a3e}
+#notice{padding:8px 12px;margin:16px 0 12px;border:1px solid #e7d7aa;border-radius:6px;background:#fffbeb;color:#80420f;font-size:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.box{background:white;border:1px solid var(--line);border-radius:8px;min-width:0}
+.metric{padding:14px 18px}
+.metric strong{font-weight:550;font-size:21px;line-height:1.38;display:block}
+.metric:first-child strong{font-size:28px;line-height:1.04}
+.metric .hint{display:block;margin-bottom:6px}
+.metric small{font-size:13px;font-weight:400}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}
+.chart{padding:17px 18px 13px}
+.key{display:flex;gap:11px;flex-wrap:wrap;font-size:12px;color:var(--soft);padding:9px 0}
+.key span{display:inline-flex;align-items:center;gap:5px}
+i{display:inline-block;width:9px;height:9px;background:#e7eaee}
+.a{background:var(--blue)}.b{background:#8db7eb}.p{background:#535a62}
+.gap{background:white;border:1px solid #babfc6}
+.plot{display:grid;gap:0;margin-top:2px}
+.track{display:grid;grid-template-columns:59px minmax(0,1fr);align-items:center;border:0;border-radius:3px;padding:0 3px;text-align:left;height:25px;width:100%;color:#41474d;font-size:12px}
+.track:hover,.track[aria-pressed="true"]{color:var(--ink);background:#f0f2f4}
+.track[aria-pressed="true"]{font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(85,minmax(0,1fr));gap:1px}
+.strip i{height:13px;width:auto}
+.alignplot,.scale{position:relative;display:block;width:100%}
+.alignplot{height:100%}
+.tick{position:absolute;height:100%;border-left:1px solid #e3e7ec}
+.measure{position:absolute;top:calc(50% - 1px);height:2px;background:#acb4bd}
+.from,.to{position:absolute;width:8px;height:8px;top:calc(50% - 4px);margin-left:-4px;border-radius:50%;background:#fff;border:1.5px solid #606975}
+.to{background:var(--blue);border-color:var(--blue)}
+.key .from,.key .to{position:static;margin-left:0}
+.scale{display:flex;justify-content:space-between;color:#646970;margin:6px 0 0 62px;width:calc(100% - 65px);font-size:12px}
+.choice{display:flex;align-items:center;gap:4px}
+.choice button{height:28px;padding:0 8px;border:0;color:#515862;font-size:12px}
+.choice button[aria-pressed="true"]{background:#e8ebef;color:#16191b}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+td,th{padding:8px 9px;border-top:1px solid var(--grid);font-weight:400;white-space:nowrap}
+th{text-align:right;color:var(--soft);font-size:12px;border-top:0}
+td:first-child,th:first-child{text-align:left;padding-left:18px}
+td:last-child,th:last-child{padding-right:18px}
+tbody button{font-weight:550;height:auto;border:0;padding:0;background:none}
+tbody tr{cursor:pointer}
+tbody tr:hover{outline:1px solid #c2c8cf;outline-offset:-2px}
+tbody tr.chosen{background:#f1f3f5}
+.tableTop{padding:14px 18px 5px}
+.sort{height:auto;padding:0;border:0;color:var(--soft)}
+.wrap{overflow:auto;max-width:100%}
+.controls{display:flex;align-items:center;gap:8px}
+input{height:32px;width:164px;border:1px solid #cdd1d7;border-radius:6px;padding:0 10px}
+input::placeholder{color:#60666d}
+.warning{color:#884511}
+#detail{border-top:1px solid var(--line);padding:16px 18px}
+#detail p{max-width:88ch;font-size:13px}
+#deletion{margin-top:12px;padding:16px 18px}
+#deletion .row{flex-wrap:wrap}
+#deletion .row p{margin:0}
+#deletion h2{margin:0}
+.eraseGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;margin-top:12px}
+#lossbars{display:grid;align-items:end;height:83px;grid-template-columns:repeat(65,minmax(0,1fr));gap:1px;background:var(--grid);border-bottom:1px solid var(--line)}
+#lossbars i{background:#b3bbc5}
+#lossbars i.pass{background:#719ed3}
+#lossbars i.selected{background:#17212b;box-shadow:0 0 0 1px #17212b}
+#remove{accent-color:var(--blue);cursor:pointer;margin:0;width:100%;padding:0}
+#lossstate{font-size:17px;font-weight:600}
+.compareButtons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.compareButtons button{font-size:13px}
+@media(max-width:760px){.eraseGrid{grid-template-columns:1fr;gap:12px}#deletion{padding:14px}}
+details{margin-top:12px;padding:14px 18px}
+summary{font-weight:550;cursor:pointer}
+details p{max-width:87ch}
+code{font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:normal}
+#payload{margin:8px 0}
+.foot{margin-top:14px;line-height:1.6;color:var(--soft);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:890px){main,.head{width:calc(100% - 32px)}.metric{padding:12px}.chart{padding:14px 12px}.scope{display:none}.strip{gap:.5px}.track{grid-template-columns:50px minmax(0,1fr)}.scale{margin-left:53px;width:calc(100% - 56px)}.key{gap:8px}.chart h2{font-size:14px}.chart .row{gap:4px}.track{font-size:11.8px}.metric strong{font-size:18px}.metric:first-child strong{font-size:24px}td,th{padding:8px 5px;font-size:12px}.choice button{padding:0 6px}}
+@media(max-width:760px){.charts{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{align-items:start}.intro>button{flex:none}main{padding-top:22px}h1{font-size:21px}.metric{padding:12px 14px}.chart{padding:14px}button,input,.choice button{min-height:44px}.chart .row{flex-wrap:wrap}.track{min-height:44px;font-size:13px}.tableTop{flex-wrap:wrap}.head .hint{max-width:135px;text-align:right}.chart h2{font-size:16px}.strip{gap:.7px}.wrap{overflow:visible}table,tbody,td{display:block}thead{display:none}tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px;border-top:1px solid var(--grid)}td{border:0;padding:4px 6px;font-size:14px;text-align:right}td:before{content:attr(data-label);display:block;font-size:12px;color:var(--soft)}td:first-child{grid-column:1/-1;padding:0 6px;font-size:14px}td:first-child:before{display:none}td:last-child{padding-right:6px}td:first-child button{min-height:36px;width:100%;text-align:left}#detail p{font-size:14px}.row.intro{display:block}.intro button{margin-top:12px}.choice button{font-size:13px;padding:0 6px}#clear{min-height:44px}#filter{width:154px}}
+@media print{.export,.controls,.choice{display:none}body{background:white}main{padding:8px 0}.box{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M2 7a13 13 0 0 0 26 0M6 7a9 9 0 0 0 18 0M15 8v15M10 23h10"/><circle cx="15" cy="5" r="2"/></svg>Parallax<span class="scope">Receiver report</span></div><span class="hint">Q65-120B · One transmission</span></div></header>
+<main>
+<div class="row intro"><div><h1 id="verdict">Array evidence</h1><p id="finding">One 120-second receiver window per radio.</p></div><button class="export" id="export" hidden>Save evidence</button></div>
+<div id="notice" hidden></div>
+<div class="grid" id="metrics"></div>
+<div class="charts">
+<section class="chart box"><h2>85 symbol intervals</h2><div id="legend" class="key"></div><div class="plot" id="symbol"></div><div class="scale"><span>0 s</span><span>28.3</span><span>56.7</span><span>85.0</span><span>113.3 s</span></div></section>
+<section class="chart box"><div class="row"><h2>Alignment</h2><div id="choice" class="choice"></div></div><div class="key" id="alignLegend"></div><div class="plot" id="aligned"></div><div class="scale" id="ticks"></div></section>
+</div>
+<section class="box"><div class="row tableTop"><h2>Station evidence</h2><div id="controls" class="controls" hidden><label for="filter" class="hint">Find a radio</label><input type="search" placeholder="Radio 01" id="filter"></div></div>
+<div class="wrap"><table><thead id="columns"></thead><tbody id="items"></tbody></table></div>
+<div id="detail" aria-live="polite">Select a station to inspect its evidence.</div>
+</section>
+<section class="box" id="deletion" hidden>
+<div class="row"><h2>How many tones can the evidence lose?</h2><p id="limit"></p></div>
+<p id="lossnote">The test removes the most helpful frequencies separately at each radio. The word, timing and noise scale stay fixed. Moving the slider cannot change the recorded decision.</p>
+<div class="eraseGrid">
+<div>
+<div class="row"><label for="remove">Up to <output for="remove" id="dropped"></output> per radio</label><span class="hint">Worst remaining order score</span></div>
+<div id="lossbars" aria-hidden="true"></div>
+<input id="remove" type="range" min="0" max="64" value="3" step="1" aria-describedby="lossnote">
+<div class="row hint"><span>0</span><span>64 tones</span></div>
+</div>
+<div>
+<div aria-live="polite"><strong id="lossstate"></strong><p id="support"></p><p id="localtest"></p></div>
+<div class="compareButtons"><button type="button" id="firstFail">First failure</button><button type="button" id="actual">Reset to 3</button></div>
+</div>
+</div>
+</section>
+<details id="verification" hidden><summary>Payload and verification</summary><div id="payload"></div></details>
+<p class="foot" id="foot">Offline snapshot. No receiver files are embedded.</p>
+</main>
+<script type="application/json" id="data">{"status":"recovered","bits":"10101000111101011011010011010101010101010011110100100001000001011001011000100","checks":{"crc12":[40,43],"reencoded":true,"packets":7,"bytes":57344,"unique_verified_proposals":617,"attempts":374,"assignments":4991776},"score":129.1366347446693,"margin":106.16328038208017,"supported":1,"local_only_recovered":false,"joint_recovered":false,"local_only_same":false,"joint_same":false,"shared_same":false,"lattice_same":true,"fixed_same":false,"data_search":{"peaks":[{"offset_s":-0.8333333333333334,"frequency_hz":-1.5,"drift_hz_s":0.0,"overlap":44.64906510237489},{"offset_s":0.5,"frequency_hz":-3.0,"drift_hz_s":0.0,"overlap":25.512781052078992}],"alias_count":26},"stations":[{"index":0,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":0.16666666666666666,"frequency_hz":9.0,"drift_hz_s":0.013392857142857142,"pilot":7.3965},"guided":{"offset_s":0.16666666666666666,"frequency_hz":9.0,"drift_hz_s":0.013392857142857142},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":6.5982732791741245,"vote":6.400121429167161,"alignment_mass":0.9953680028401523,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":-0.8333333333333334,"frequency_hz":3.0,"drift_hz_s":0.0},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pdddddddpdappbpdbdddbppddppddaddpapdapddbddddpdadpdadbpddddpdpddbpdapdaadpdpdbaddddbp","packet_sha256":"f65756b55fa3f983204af805c75850ffc915a6bb00a57c1da32ab52481a01264"},{"index":1,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":2.0,"frequency_hz":3.9375,"drift_hz_s":0.006696428571428571,"pilot":5.2715},"guided":{"offset_s":1.5,"frequency_hz":6.0,"drift_hz_s":0.013392857142857142},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":22.18406477000064,"vote":21.98561383132774,"alignment_mass":0.9999999952324556,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":-0.8333333333333334,"frequency_hz":3.0,"drift_hz_s":0.0},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pdddbdddpdbppdpddadadppddppdadadpapddpadbbddbpdadpadddpddddpdpdddpdbpaddapdpaddaddddp","packet_sha256":"95c63e2b7232ea4824f1c48fc767385963fc0a666a08a966965b61ad5bad6e00"},{"index":2,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":2.0,"frequency_hz":-8.625,"drift_hz_s":-0.006696428571428571,"pilot":5.8463},"guided":{"offset_s":0.16666666666666666,"frequency_hz":-0.1875,"drift_hz_s":0.006696428571428571},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":28.17838804100617,"vote":27.97993710228246,"alignment_mass":0.9999999999999618,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":-0.8333333333333334,"frequency_hz":3.0,"drift_hz_s":0.0},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pdaddadbpddppapbddaddppdbppdbdddpdpdapddbbbbdpadbpbdddpbbbbpdpddbpddpbbddpbpdddbddddp","packet_sha256":"82d20e10dc6086d4c3f986f136434c3d1f6c62d2920c863c32c9e4c03f23972f"},{"index":3,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":-1.0,"frequency_hz":0.75,"drift_hz_s":-0.013392857142857142,"pilot":6.4078},"guided":{"offset_s":-1.6666666666666667,"frequency_hz":1.875,"drift_hz_s":-0.006696428571428571},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":34.841305858973655,"vote":34.64285492024982,"alignment_mass":1.0,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":-0.8333333333333334,"frequency_hz":3.0,"drift_hz_s":0.0},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"padaddbdpdbppdpdbdddbppbappdbdadpdpddpaadaddapbabpdbdbpbddapdpdbbpddpbdddpbpddddddddp","packet_sha256":"b33c98e33981cc34f9dde813753039c72ac456c3a280785b70a55ba382a44164"},{"index":4,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":0.16666666666666666,"frequency_hz":-2.625,"drift_hz_s":0.0,"pilot":6.9044},"guided":{"offset_s":0.16666666666666666,"frequency_hz":-0.1875,"drift_hz_s":0.006696428571428571},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks","opposes word"],"evidence":-1.6086979454424941,"vote":-1.0667607783510153,"alignment_mass":0.5091574726885144,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":-0.8333333333333334,"frequency_hz":3.0,"drift_hz_s":0.0},"omitted_same":true,"witness_p":0.146484375,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pddaddddpdbppapddddbdppddppdddddpbpddpdddddbdpdbdpbdddpadbdpdpdddpddpddddpdpddddddddp","packet_sha256":"300619b919eb2440e8f0a9cd139ff6a2c1c5711b6df18d4e95853e42363a92aa"},{"index":5,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":2.0,"frequency_hz":-7.875,"drift_hz_s":0.0,"pilot":4.4734},"guided":{"offset_s":0.3333333333333333,"frequency_hz":-0.5625,"drift_hz_s":0.006696428571428571},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":22.145593392852867,"vote":21.947142454181964,"alignment_mass":0.9999999999938505,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":-0.8333333333333334,"frequency_hz":3.0,"drift_hz_s":0.0},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pddddbbdpddppdpbbddbdppdappdddddpapdapadbddadpbdbpddadpadabpdpdbdpddpaaddpdpddddddddp","packet_sha256":"006f9922083b491bf83d4c27904f0bea7ef15700d8d9c49e870181a2bd2cb6f2"},{"index":6,"feeds":1,"bits_per_component":2,"live_fraction":1.0,"local":{"offset_s":1.0,"frequency_hz":-0.375,"drift_hz_s":0.006696428571428571,"pilot":5.8391},"guided":{"offset_s":2.0,"frequency_hz":3.5625,"drift_hz_s":0.006696428571428571},"solo":false,"omit_recovered":true,"issues":["multiple pilot peaks"],"evidence":17.446176718718238,"vote":17.24772578581115,"alignment_mass":0.9999999991417987,"track_source":"data","selected_outside_menu":true,"selected":{"offset_s":-0.8333333333333334,"frequency_hz":3.0,"drift_hz_s":0.0},"omitted_same":true,"witness_p":0.0009765625,"solo_same":false,"found_in_solo_list":false,"other_word":false,"slots":"pdddddadpddppdpdbbdddppdappdddddpbpddpddddaddpdadpddbdpaddapbpaadpddpddbbpdpdaddaaddp","packet_sha256":"29e69066b8b1df3a3b930d3dc76ab3a94c41b6801416b317b1420c4275cdd7a6"}],"format":"phase","text":null,"replication":{"case":"faint-000","receiver":"5be0314f2eb15bbc94d6603d6c88194779d638f6c91c4c5c2082e1f91d54f64f","comparison":{"case":"faint-000","kind":"faint","pair":0,"band_hz":-113576,"nominal_db":-32,"verdict":"recovered","released":1,"exact":1,"incorrect":0,"first_release":0,"first_exact":0,"local_release":0,"local_exact":0,"guided_release":0,"guided_exact":0,"shared_release":0,"shared_exact":0,"lattice_release":1,"lattice_exact":1,"packet_solo":0,"packet_solo_exact":0,"packet_converged":0,"packet_listed":0,"raw_solo":0,"raw_solo_exact":0,"raw_converged":0,"raw_listed":0,"strict_network_only":1,"omit_same":7,"selected_outside":7,"first_near":0,"hints_near":0,"menu_near":0,"selected_near":7,"points":129.1366347446693,"margin":106.16328038208017,"bytes":57344,"assignments":4991776,"attempts":374,"unique":617,"raw_attempts":213,"raw_assignments":2827788,"packet_digest":"574a91d5cf6addc009a83c9bddaf3b160e2d71ac2ea2d34d8c97ccdd928ed908"},"station_checks":[{"station":1,"raw_release":false,"raw_convergence":false,"raw_target_listed":false,"packet_release":false,"packet_convergence":false,"packet_target_listed":false,"local_menu_near":false,"selected_near":true,"omission_agrees":true},{"station":2,"raw_release":false,"raw_convergence":false,"raw_target_listed":false,"packet_release":false,"packet_convergence":false,"packet_target_listed":false,"local_menu_near":false,"selected_near":true,"omission_agrees":true},{"station":3,"raw_release":false,"raw_convergence":false,"raw_target_listed":false,"packet_release":false,"packet_convergence":false,"packet_target_listed":false,"local_menu_near":false,"selected_near":true,"omission_agrees":true},{"station":4,"raw_release":false,"raw_convergence":false,"raw_target_listed":false,"packet_release":false,"packet_convergence":false,"packet_target_listed":false,"local_menu_near":false,"selected_near":true,"omission_agrees":true},{"station":5,"raw_release":false,"raw_convergence":false,"raw_target_listed":false,"packet_release":false,"packet_convergence":false,"packet_target_listed":false,"local_menu_near":false,"selected_near":true,"omission_agrees":true},{"station":6,"raw_release":false,"raw_convergence":false,"raw_target_listed":false,"packet_release":false,"packet_convergence":false,"packet_target_listed":false,"local_menu_near":false,"selected_near":true,"omission_agrees":true},{"station":7,"raw_release":false,"raw_convergence":false,"raw_target_listed":false,"packet_release":false,"packet_convergence":false,"packet_target_listed":false,"local_menu_near":false,"selected_near":true,"omission_agrees":true}],"mismatches":[]}}</script>
+<script>
+// Render only the sealed evidence, with no network requests or dynamic HTML.
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const d = JSON.parse(get("data").textContent);
+  const rows = d.stations, n = rows.length, ok = Boolean(d.bits);
+  // Display the exact two-digit packet number used on disk.
+  const radio = r => "Radio " + String(r.index + 1).padStart(2, "0");
+  const count = f => rows.filter(f).length;
+  const num = (v, precision = 1) => v == null ? "—" : v.toFixed(precision).replace("-", "−");
+  const unit = (v, suffix, precision) => v == null ? "—" : num(v, precision) + " " + suffix;
+  const chosen = r => r.selected || r.guided;
+  const occurrences = (s, c) => s.split(c).length - 1;
+  const make = (tag, text, css) => {
+    const el = document.createElement(tag);
+    if (text != null) el.textContent = text;
+    if (css) el.className = css;
+    return el;
+  };
+  const button = (label, action, cls) => {
+    const el = make("button", label, cls);
+    el.type = "button";
+    el.addEventListener("click", action);
+    return el;
+  };
+  const status = {
+    recovered: "Common word recovered",
+    "conflicting messages": "Conflicting messages",
+    "insufficient support": "Insufficient support",
+    "insufficient modulation": "Too little evidence of changing tones",
+    "insufficient frequency diversity": "Evidence depends on too few frequencies",
+    "ambiguous list": "Two candidates too close"
+  };
+  const why = {
+    "conflicting messages": "The radios disagree. No common payload was released.",
+    "insufficient support": "The array score or station count fell short. No payload was released.",
+    "insufficient modulation": "The candidate did not distinguish ordered data from a persistent line. No payload was released.",
+    "insufficient frequency diversity": "Removing up to three helpful frequencies per radio left too little ordered evidence. No payload was released.",
+    "ambiguous list": "The best two word scores are less than 10 units apart. No payload was released."
+  };
+  const agreeing = count(r => r.vote >= 3);
+  const drops = count(r => r.omitted_same);
+  const solo = count(r => r.solo);
+  get("verdict").textContent = status[d.status];
+  get("finding").textContent = ok ?
+    agreeing + " of " + n + " radios support the same 77 bits. The checksum and independent encoder agree." :
+    why[d.status];
+  get("notice").textContent = (d.simulation ? "Simulated " + d.simulation + " example. " : "Field receiver. ") +
+    (d.simulation_check === "77 of 77 bits" ? "All 77 bits match the generated word. " : "") +
+    "This receiver score alone cannot establish a sky detection.";
+  get("notice").hidden = false;
+  if (d.replication) {
+    const t = d.replication, m = t.comparison;
+    const match = t.mismatches.length ? "Different fields · " + t.mismatches.join(", ") :
+      "All published measurements reproduced.";
+    const actual = m.menu_near == null ?
+      (ok ? "False release on a control." : "Control with no common target.") :
+      (m.exact ? "All 77 injected bits matched." : ok ? "Wrong word." : "Missed the injected word.");
+    get("notice").textContent = "Public trial " + t.case +
+      " · Recorded noise, simulated test. Frozen field receiver before interference safeguards. " +
+      actual + " " + match + " This is not a Venus reception.";
+    if (m.exact) get("finding").textContent += m.strict_network_only ?
+      " No raw or packet solo vetoed this network-only result." :
+      " An individual radio triggered the solo veto.";
+  }
+  function metric(label, value) {
+    const box = make("div", null, "metric box");
+    box.append(make("span", label, "hint"), make("strong", value));
+    get("metrics").append(box);
+  }
+  metric("Best array score", num(d.score));
+  metric("Solo decodes", solo + " of " + n);
+  if (ok) metric("Same word after omission", drops + " of " + n);
+  else metric("Verified candidates", d.checks.unique_verified_proposals.toLocaleString("en-US"));
+  metric("Total transfer", d.checks.bytes / 1024 + " KiB");
+  const symbols = {p: "Pilot slot", d: ok ? "Below fifth" : "Data", "-": "Gap"};
+  if (ok) Object.assign(symbols, {a: "First choice", b: "Ranks 2–5"});
+  function key(id, cls, title) {
+    const k = make("span");
+    k.append(make("i", null, cls), title);
+    get(id).append(k);
+  }
+  for (const k of (ok ? "abdp-" : "dp-")) key("legend", k === "-" ? "gap" : k, symbols[k]);
+  key("alignLegend", "from", "First local peak");
+  key("alignLegend", "to", ok ? "Selected for word" : d.modulation ? "Tested peak" : "Guided by peers");
+  let active = 0, order = 0, direction = 1;
+  const curve = ok && d.frequency_loss;
+  const loss = get("remove");
+  const columns = [];
+  function showLoss(value) {
+    if (!curve) return;
+    const selected = Number(value);
+    loss.value = String(selected);
+    const passing = selected <= d.diversity.radius;
+    const word = selected === 1 ? " tone" : " tones";
+    const sites = curve.stations.filter(x => x[selected] >= 1.5).length;
+    get("dropped").textContent = selected + word;
+    loss.setAttribute("aria-valuetext", selected + word + " per radio");
+    get("lossstate").textContent = (passing ? "Pass" : "Fail") + " · " +
+      num(curve.array[selected], 2) + " against 5 required";
+    get("support").textContent = sites + " of " + n +
+      " radios reach 1.5 individually. At least two must reach it.";
+    get("localtest").textContent = radio(rows[active]) + " scores " +
+      num(curve.stations[active][selected], 2) + " after these removals.";
+    columns.forEach((item, i) => item.classList.toggle("selected", i === selected));
+  }
+  if (curve) {
+    get("deletion").hidden = false;
+    get("limit").textContent = "Passes through " + d.diversity.radius + " frequencies per radio";
+    const top = Math.max(5, curve.array[0]);
+    curve.array.forEach((x, i) => {
+      const bar = make("i", null, i <= d.diversity.radius ? "pass" : "");
+      bar.style.height = Math.max(2, 100 * x / top) + "%";
+      columns.push(bar);
+      get("lossbars").append(bar);
+    });
+    get("firstFail").addEventListener("click", () => showLoss(d.diversity.radius + 1));
+    get("actual").addEventListener("click", () => showLoss(d.diversity.budget));
+    loss.addEventListener("input", () => showLoss(loss.value));
+    showLoss(d.diversity.budget);
+  }
+  const visible = r => radio(r).toLowerCase().includes(get("filter").value.trim().toLowerCase());
+  const select = i => {
+    if (!visible(rows[i])) {
+      get("filter").value = "";
+      table();
+    }
+    active = i;
+    highlight();
+  };
+  const track = (r, label) => {
+    const el = button(radio(r), () => select(r.index), "track");
+    el.setAttribute("aria-label", radio(r) + ", " + label);
+    el.setAttribute("aria-controls", "detail");
+    el.dataset.index = r.index;
+    return el;
+  };
+  for (const r of rows) {
+    const counts = Object.keys(symbols).map(c => occurrences(r.slots, c) + " " + symbols[c].toLowerCase());
+    const row = track(r, counts.join(", "));
+    const strip = make("span", null, "strip");
+    strip.setAttribute("aria-hidden", "true");
+    Array.from(r.slots).forEach((c, i) => {
+      const block = make("i", null, c === "-" ? "gap" : c);
+      block.title = "Slot " + (i + 1) + " · " + symbols[c];
+      strip.append(block);
+    });
+    row.append(strip);
+    get("symbol").append(row);
+  }
+  const axes = [
+    ["Frequency", "frequency_hz", 9, "Hz", 3],
+    ["Time", "offset_s", 2, "s", 3],
+    ["Drift", "drift_hz_s", 0.014, "Hz/s", 4]
+  ];
+  const tabs = axes.map(([label], i) => button(label, () => plot(i)));
+  get("choice").append(...tabs);
+  function plot(i) {
+    const [,prop,extent,suffix,precision] = axes[i];
+    tabs.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    get("aligned").replaceChildren();
+    get("ticks").replaceChildren();
+    for (let tick = -2; tick <= 2; ++tick) {
+      const v = extent * tick / 2;
+      const s = (v < 0 ? "−" : "") + Number(Math.abs(v).toFixed(3));
+      get("ticks").append(make("span", s + (tick === 2 ? " " + suffix : "")));
+    }
+    const pos = v => 50 + v * 50 / extent;
+    for (const r of rows) {
+      const x = r.local[prop], y = chosen(r)[prop];
+      const label = unit(x, suffix, precision) + " to " + unit(y, suffix, precision);
+      const el = track(r, label);
+      el.title = label;
+      const chart = make("span", null, "alignplot");
+      const mark = (cls, left, width) => {
+        const m = make("span", null, cls);
+        m.style.left = left + "%";
+        if (width != null) m.style.width = width + "%";
+        chart.append(m);
+      };
+      [0, 25, 50, 75, 100].forEach(v => mark("tick", v));
+      mark("measure", pos(Math.min(x, y)), Math.abs(pos(y) - pos(x)));
+      mark("from", pos(x));
+      mark("to", pos(y));
+      el.append(chart);
+      get("aligned").append(el);
+    }
+    highlight();
+  }
+  const soloStatus = r => !r.solo ? "None" : !ok ? "Decoded" : r.solo_same ? "Same" : "Other";
+  const omission = r => !r.omit_recovered ? "No word" : !ok ? "Decoded" : r.omitted_same ? "Same" : "Other";
+  const cols = [
+    ["Station", r => r.index, radio],
+    ["Live time", r => r.live_fraction, r => unit(120 * r.live_fraction, "s")],
+    ["Time error", r => chosen(r).offset_s, r => unit(chosen(r).offset_s, "s", 3)],
+    ["Carrier error", r => chosen(r).frequency_hz, r => unit(chosen(r).frequency_hz, "Hz", 3)],
+    ...(ok ? [["Vote", r => r.vote, r => num(r.vote)]] : [["Pilot score", r => r.local.pilot, r => num(r.local.pilot)]]),
+    ["Solo", soloStatus, soloStatus],
+    ["Without it", omission, omission]
+  ];
+  const head = make("tr");
+  const headers = cols.map(([title], i) => {
+    const th = make("th");
+    const b = button(title, () => {
+      direction = order === i ? -direction : 1;
+      order = i;
+      table();
+      highlight();
+    }, "sort");
+    th.append(b);
+    head.append(th);
+    return [th, b];
+  });
+  get("columns").append(head);
+  function table() {
+    headers.forEach(([th, b], i) => {
+      th.setAttribute("aria-sort", order !== i ? "none" : direction === 1 ? "ascending" : "descending");
+      b.textContent = cols[i][0] + (i === order ? direction === 1 ? " ↑" : " ↓" : "");
+    });
+    const accessor = cols[order][1];
+    const matches = rows.filter(visible).sort((a, b) => {
+      const x = accessor(a), y = accessor(b);
+      return direction * (x < y ? -1 : x > y ? 1 : 0) || a.index - b.index;
+    });
+    get("items").replaceChildren();
+    for (const r of matches) {
+      const tr = make("tr");
+      tr.dataset.index = r.index;
+      tr.addEventListener("click", () => select(r.index));
+      cols.forEach(([title, , render], j) => {
+        const td = make("td");
+        td.dataset.label = title;
+        if (j === 0) {
+          const btn = button(render(r), () => select(r.index));
+          btn.setAttribute("aria-controls", "detail");
+          td.append(btn);
+        } else td.textContent = render(r);
+        if (td.textContent === "Other" || (title === "Vote" && r.vote < 0)) td.className = "warning";
+        tr.append(td);
+      });
+      get("items").append(tr);
+    }
+    if (!visible(rows[active])) active = matches.length ? matches[0].index : 0;
+  }
+  function highlight() {
+    const r = rows[active], found = visible(r);
+    if (curve) {
+      showLoss(loss.value);
+      get("localtest").hidden = !found;
+    }
+    document.querySelectorAll("[data-index]").forEach(t => {
+      const current = found && Number(t.dataset.index) === active;
+      if (t.tagName === "BUTTON") t.setAttribute("aria-pressed", String(current));
+      else t.classList.toggle("chosen", current);
+    });
+    const panel = get("detail");
+    if (!found) {
+      panel.replaceChildren(make("p", "No matching radios. Clear the search to see every station."));
+      return;
+    }
+    const z = chosen(r);
+    panel.replaceChildren(make("h3", radio(r) + " · " + (r.issues.join(" · ") || "No flags")));
+    const fmt = x => unit(x.offset_s, "s", 3) + ", " + unit(x.frequency_hz, "Hz", 3) +
+      " and " + unit(x.drift_hz_s, "Hz/s", 4);
+    panel.append(make("p", "The first local peak was at " + fmt(r.local) + ". " +
+      (ok ? "The recovered word favors " : d.modulation ? "The vetoed track was at " : "The other stations suggest ") + fmt(z) + "."));
+    if (ok) {
+      const ranks = occurrences(r.slots, "a") + occurrences(r.slots, "b");
+      const exposure = ranks + occurrences(r.slots, "d");
+      panel.append(make("p", "The recovered tone ranked in the top five in " + ranks + " of " + exposure +
+        " usable data slots. This radio contributed " + num(r.vote) + " points from " + num(r.evidence) +
+        " units of log evidence."));
+      const witness = r.omitted_same ?
+        "The others found the same word. " + Math.round(r.witness_p * 1024 - 1) +
+        " of 1,023 scrambled tone sequences scored at least as well on this radio." :
+        "The remaining array did not confirm this word on its own.";
+      panel.append(make("p", witness + " This check does not contribute a vote."));
+    } else {
+      panel.append(make("p", "No word was accepted. The chart shows pilot positions, data coverage and gaps only."));
+    }
+    if (d.replication) {
+      const a = d.replication.station_checks[r.index];
+      const describe = key => {
+        if (a[key+"_release"]) return "accepted a word";
+        if (a[key+"_convergence"]) return "converged on a valid proposal";
+        if (a[key+"_target_listed"]) return "listed the target without accepting it";
+        return a[key+"_target_listed"] == null ? "did not accept a word" : "never listed the target";
+      };
+      panel.append(make("p", "The full-precision radio " + describe("raw") +
+        ". Its packet alone " + describe("packet") + "."));
+      if (a.local_menu_near != null) {
+        panel.append(make("p", (a.local_menu_near ? "A local pilot solution was" : "No local pilot solution was") +
+          " within ⅓ s and 0.6 Hz of the injected track. The evaluator checked this after decoding."));
+      }
+    }
+    if (r.packet_sha256) panel.append(make("p","Packet receipt · " + r.packet_sha256.slice(0,16) + "…"));
+  }
+  get("filter").addEventListener("input", () => { table(); highlight(); });
+  get("controls").hidden = false;
+  table();
+  plot(0);
+  const check = get("verification");
+  check.hidden = false;
+  if (ok) {
+    get("payload").append(make("p",
+      (d.fixed_same ? "Fixing one local alignment recovered the same word. " : "A single fixed alignment did not recover this word. ") +
+      (d.lattice_same ? "The data-only search recovered it." : "The data-only search did not independently return it.")));
+    if (d.text) get("payload").append(make("h3", d.text));
+    get("payload").append(make("code", d.bits), make("p",
+      "Both encoders agree on the 63 transmitted symbols. The 12 checksum bits form the two six-bit values " +
+      d.checks.crc12.join(" and ") + "."));
+  } else check.querySelector("summary").textContent = "Search and verification";
+  get("payload").append(make("p",
+    "The search produced " + d.checks.unique_verified_proposals.toLocaleString("en-US") +
+    " unique verified proposals. A common word needs a majority, at least 69 points and a lead of 10 over any runner-up. " +
+    (d.margin === null ? "There was no runner-up." : "The measured lead was " + num(d.margin) + ".")));
+  get("payload").append(make("p",
+    "The vote is a natural-log score. The receiver allows an absent signal and caps each contribution at 43. " +
+    "A vote of at least 3 counts as support. Omission reruns a smaller decoder using the remaining radios. " +
+    "The scrambled-tone comparison is a diagnostic and cannot measure the false-alarm rate of the search."));
+  if (d.modulation) {
+    const g = d.modulation;
+    get("payload").append(make("p", "The order of the data tones scored " + num(g.agreement) +
+       " against a threshold of 5. " + g.support +
+       " radios met the individual threshold of 1.5. At least two are required. This veto cannot increase the word score."));
+  }
+  if (d.diversity) {
+    const g = d.diversity;
+    get("payload").append(make("p", "Worst case after removing up to three tone frequencies per radio · " +
+      num(g.agreement, 2) + " for the array, " + g.support +
+      " radios at or above 1.5. This checks the selected order only. It does not rerun the decoder."));
+  }
+  get("foot").textContent = "All offsets are relative to the local model. Each radio supplied 8,192 bytes. " +
+    "This offline report contains derived measurements only.";
+  get("export").hidden = false;
+  get("export").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2) + "\n"], {type:"application/json"}));
+    const link = make("a");
+    link.href = url;
+    link.download = d.replication ? "witness.json" : "decision.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+
+</script>
+</body>
+</html>

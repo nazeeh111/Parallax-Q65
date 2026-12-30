@@ -1,0 +1,11 @@
+{
+  "check": "dev_full_rate",
+  "input_sha256": "d490c1e278fe8c2be016b5de8d168aaf97ecfe5c9c8138309c82786539f1d5bf",
+  "rate": 250000,
+  "offset_hz": -7100,
+  "snr_requested_db": -24.0,
+  "snr_measured_db": -23.8669,
+  "changed_scalars": 50709245,
+  "exact_bits": 77,
+  "packet_bytes": 8192
+}

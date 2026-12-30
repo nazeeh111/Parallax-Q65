@@ -1,0 +1,25 @@
+{
+  "field": {
+    "assignments": 3816518100,
+    "bp_searches": 285444,
+    "decisions": 784,
+    "distinct_random_payloads": 64,
+    "records": 784,
+    "seal": "7a4380dab714b7ec6bc9947d544d11c190b2eebfb2e86a85fe9c7d26725ff508",
+    "verified_releases": 444
+  },
+  "main": {
+    "archive_case_cpu_s": 2.61354,
+    "assignments": 6414073708,
+    "bp_searches": 548156,
+    "decisions": 118266,
+    "distinct_random_payloads": 128,
+    "line_releases": 1569,
+    "line_releases_with_one_data_tone": 1569,
+    "median_case_cpu_s": 2.61667,
+    "records": 1715,
+    "seal": "01183cb65d038cefd8dab9f76bf76d2a2c0ec9507f00bdd3972609579de0239a",
+    "verified_list_entries": 846474,
+    "verified_releases": 43782
+  }
+}

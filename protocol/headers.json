@@ -1,0 +1,224 @@
+{
+  "dwingeloo_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000145187",
+    "gaps": []
+  },
+  "dwingeloo_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000145187",
+    "gaps": []
+  },
+  "stockert_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000145187",
+    "gaps": []
+  },
+  "stockert_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000145187",
+    "gaps": []
+  },
+  "stockert_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000145187",
+    "gaps": []
+  },
+  "stockert_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000145187",
+    "gaps": []
+  },
+  "other/darnhall_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000Z",
+    "gaps": [
+      [
+        62020000,
+        24538000
+      ]
+    ]
+  },
+  "other/darnhall_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000Z",
+    "gaps": [
+      [
+        62020000,
+        24538000
+      ]
+    ]
+  },
+  "other/darnhall_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000Z",
+    "gaps": []
+  },
+  "other/darnhall_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000Z",
+    "gaps": []
+  },
+  "other/lovell_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000Z",
+    "gaps": [
+      [
+        62030000,
+        24536000
+      ]
+    ]
+  },
+  "other/lovell_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000Z",
+    "gaps": [
+      [
+        62030000,
+        24536000
+      ]
+    ]
+  },
+  "other/lovell_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000Z",
+    "gaps": []
+  },
+  "other/lovell_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000Z",
+    "gaps": []
+  },
+  "other/markii_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000Z",
+    "gaps": [
+      [
+        62038000,
+        24538000
+      ]
+    ]
+  },
+  "other/markii_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000Z",
+    "gaps": [
+      [
+        62038000,
+        24538000
+      ]
+    ]
+  },
+  "other/markii_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000Z",
+    "gaps": []
+  },
+  "other/markii_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000Z",
+    "gaps": []
+  },
+  "other/pickmere_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000Z",
+    "gaps": [
+      [
+        62046000,
+        24538000
+      ]
+    ]
+  },
+  "other/pickmere_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000Z",
+    "gaps": [
+      [
+        62046000,
+        24538000
+      ]
+    ]
+  },
+  "other/pickmere_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000Z",
+    "gaps": []
+  },
+  "other/pickmere_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000Z",
+    "gaps": []
+  },
+  "other/wsrt_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000",
+    "gaps": []
+  },
+  "other/wsrt_venus_2026_10_17_11_51_21_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:51:21.000000000",
+    "gaps": []
+  },
+  "other/wsrt_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan0.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000",
+    "gaps": []
+  },
+  "other/wsrt_venus_2026_10_17_11_58_22_1299.650MHz_0.25Msps_ci16_le.chan1.sigmf-meta": {
+    "rate": 250000,
+    "dtype": "ci16_le",
+    "frequency": 1299650000,
+    "time": "2026-10-17T11:58:22.000000000",
+    "gaps": []
+  }
+}

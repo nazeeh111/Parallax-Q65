@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+cd "$ROOT"
+export PYTHONPATH="$ROOT/src"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+if [ -n "${PARALLAX_PYTHON:-}" ]; then
+  python="$PARALLAX_PYTHON"
+elif [ -x .venv/bin/python ]; then
+  python=.venv/bin/python
+  if ! "$python" -c 'import scipy, numpy' >/dev/null 2>&1; then
+    if command -v uv >/dev/null 2>&1; then
+      uv pip install --python "$python" -r requirements.txt
+    else
+      "$python" -m pip install -r requirements.txt
+    fi
+  fi
+elif python3 -c 'import scipy, numpy' >/dev/null 2>&1; then
+  python=python3
+elif command -v uv >/dev/null 2>&1; then
+  uv venv --python 3.12 .venv
+  uv pip install --python .venv/bin/python -r requirements.txt
+  python=.venv/bin/python
+else
+  python3 -m venv .venv
+  .venv/bin/python -m pip install -r requirements.txt
+  python=.venv/bin/python
+fi
+make --silent all
+exec "$python" -B run.py "$@"

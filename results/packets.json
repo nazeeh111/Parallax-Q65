@@ -1,0 +1,212 @@
+{
+  "feeds": 26,
+  "groups": {
+    "0-omit/four4": {
+      "accepted": false,
+      "bytes": 49152,
+      "packets": 6,
+      "score": 17.203921237749103
+    },
+    "0/four4": {
+      "accepted": false,
+      "bytes": 57344,
+      "packets": 7,
+      "score": 24.075554954291867
+    },
+    "1-omit/four4": {
+      "accepted": false,
+      "bytes": 49152,
+      "packets": 6,
+      "score": 23.786874076488765
+    },
+    "1/four4": {
+      "accepted": false,
+      "bytes": 57344,
+      "packets": 7,
+      "score": 25.727439839288852
+    },
+    "both-omit/four4": {
+      "accepted": false,
+      "bytes": 98304,
+      "packets": 12,
+      "score": 11.253917731538506
+    },
+    "both/four4": {
+      "accepted": false,
+      "bytes": 114688,
+      "packets": 14,
+      "score": 12.412047727383051
+    }
+  },
+  "receiver": "5e4a251f6605c570a502b1fb32404c390fc10b3aa7e1059fcb46fd5c94dcea50",
+  "stations": {
+    "1151/darnhall": {
+      "bytes": 8192,
+      "data": 28,
+      "first": [
+        3,
+        -3,
+        0,
+        0
+      ],
+      "sha256": "ab65de87639e052a196605acba638de4ab4e6e6cfddc977c3a7b1a50aaf28944",
+      "sync": 9
+    },
+    "1151/dwingeloo": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        -1,
+        -1,
+        -2,
+        0
+      ],
+      "sha256": "9de0703d033df29914bbe70d4fa03828ebbb6ea84fbcb4559a30f61b1386dc09",
+      "sync": 22
+    },
+    "1151/lovell": {
+      "bytes": 8192,
+      "data": 28,
+      "first": [
+        0,
+        -3,
+        0,
+        1
+      ],
+      "sha256": "8c380e87848c93848149a73140e5992bf437109f3174b79da536080c505ca7d9",
+      "sync": 9
+    },
+    "1151/markii": {
+      "bytes": 8192,
+      "data": 28,
+      "first": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "2dcb02c4a99c50a220f2d4dc966eabe0332fef73c4122c1faca3e6a26652bac8",
+      "sync": 9
+    },
+    "1151/pickmere": {
+      "bytes": 8192,
+      "data": 28,
+      "first": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "sha256": "cce689f0f4be8a2e21c387cf96d3ba067a47e39e8f2520ecef40bbd88c6e2d02",
+      "sync": 9
+    },
+    "1151/stockert": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "sha256": "7ba897cce91edad9aba3a94fba3cdaafd2e9112ceff8a3dcfb21ae26d3db8bec",
+      "sync": 22
+    },
+    "1151/wsrt": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        -3,
+        2,
+        2,
+        0
+      ],
+      "sha256": "0e5835ea6a0779e895698b15c2081762618c8ae7fe512491a5105707a8e2c4ad",
+      "sync": 22
+    },
+    "1158/darnhall": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        1,
+        2,
+        -2,
+        0
+      ],
+      "sha256": "73a793f3df076487c4973d0ec9aa4404ba69b4f8c58cd5266d7b0fcd64010a55",
+      "sync": 22
+    },
+    "1158/dwingeloo": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        1,
+        1,
+        -2,
+        0
+      ],
+      "sha256": "019e318dd42c2b54e14e7f62fad7ceeea893e37b6fe4705572bbcdba819acba0",
+      "sync": 22
+    },
+    "1158/lovell": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "sha256": "70477077ed3db046915bd32facd3d9dd7b7fc7eb21c1e6d9d858f30184f84f71",
+      "sync": 22
+    },
+    "1158/markii": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "sha256": "85794b9870ee51b028ac44bcb2ef61098df068301a5b4b89350ee5978fa18b83",
+      "sync": 22
+    },
+    "1158/pickmere": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "sha256": "63e902ecdcc45bf7529be9acf3bd2987bf1065409a287ff038f3497fb8a3aab9",
+      "sync": 22
+    },
+    "1158/stockert": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        2,
+        2,
+        -2,
+        0
+      ],
+      "sha256": "d4b0f0c966422d515e787906120b3f58385c5c4680527efdf7b2c396c6f9d6dd",
+      "sync": 22
+    },
+    "1158/wsrt": {
+      "bytes": 8192,
+      "data": 63,
+      "first": [
+        0,
+        3,
+        0,
+        1
+      ],
+      "sha256": "82bb58259b8a4307a44e7715cafc331bc1dbe1f92a84f6ed8984bfad9190aed3",
+      "sync": 22
+    }
+  }
+}

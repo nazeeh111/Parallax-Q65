@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite this software and acknowledge the observatories named in NOTICE.md."
+title: "Parallax-Q65"
+type: software
+authors:
+  - name: "Parallax-Q65 contributors"
+repository-code: "https://github.com/nazeeh111/Parallax-Q65"
+license: GPL-3.0-or-later
+keywords:
+  - radio astronomy
+  - Earth-Venus-Earth
+  - distributed reception
+  - Q65
+  - SigMF
+  - synchronization

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.gz binary
+*.pdf binary
+vendor/q65/* -text linguist-vendored
+src/parallax/generator.txt -text linguist-generated
+results/*.csv linguist-generated
+results/*.json linguist-generated
+docs/example.html linguist-generated
+docs/faint-000.html linguist-generated
+docs/*.svg linguist-generated
