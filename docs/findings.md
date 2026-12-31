@@ -1,0 +1,160 @@
+# What worked and what failed
+
+[Venus observations](#what-the-telescopes-recorded) · [Bandwidth](#controlled-experiments) ·
+[Pilot outage](#what-happens-when-the-pilots-vanish) · [Interference](#when-interference-looks-like-a-word) ·
+[Fresh noise windows](#does-the-protection-work-on-fresh-receiver-noise)
+
+The four studies used one observing day. We froze each receiver before
+scoring its own study. Only the first one searched the Venus return. The
+later studies used simulated signals in different parts of the recordings.
+The receiver never received the answers through its inputs. One team ran
+both sides of the tests locally.
+
+## What the telescopes recorded
+
+The original receiver used the two 17 October 2026 Earth–Venus–Earth
+epochs at 11:51 and 11:58 UTC. Its [frozen design](../protocol/design.md)
+covers tuned individual dishes, fixed alignment, averaging, power stacking,
+centralized complex samples, repeats, a six-station array and seven packet
+formats. All 69 searches ran on every control case.
+
+![Measured exposure and family-adjusted pilot ranks. Four stations have only 28 of 63 data intervals at 11:51. Every station has all 63 at 11:58.](observations.svg)
+
+Lovell crossed its individual pilot threshold twice. Its family-adjusted
+pilot values were 0.030 and 0.040, above the 0.010 threshold. None of the
+69 searches passed the family pilot gate or accepted a codeword.
+A checksum by itself does not establish a decode.
+
+The one-command replay downloads **10.426 GB** of receiver IQ from the
+[CAMRAS archive](https://data.camras.nl/eve2026/iq/) and its
+[additional receivers](https://data.camras.nl/eve2026/iq/other/).
+For a local copy run `./replay archive --iq /absolute/path/to/iq`.
+Effelsberg, transmitted audio and message hints are excluded throughout.
+The [separate field experiment](../protocol/field.md) never rescored the target.
+
+## Controlled experiments
+
+The [trial tables](../results/README.md) separate operational decodes from
+detections and weaker candidate thresholds. The injected messages are
+random 77-bit words carried by simulated signals in recorded telescope noise.
+The main sensitivity curves use the same nominal 1% candidate risk for
+each estimator. Their measured false-alarm counts and uncertainty are
+reported separately.
+
+At −32 dB per radio, the four-map receiver recovered **96 of 128**
+injected messages in the 11:51 noise and **128 of 128** in the 11:58
+noise. Respectively **95** and **127** also passed the single-station
+veto. Each of the 299 blank control cases produced at least one
+checksum-valid proposal across the searches. None passed the full word gate. Seven blank
+cases crossed the pilot threshold (2.34%, 95% interval 1.14–4.75%).
+
+| 8 KiB packet | 11:51 half recovery | 11:58 half recovery |
+|---|---:|---:|
+| Two 8-bit maps | −32.38 dB | −33.67 dB |
+| Four 4-bit maps | **−32.50 dB** | **−33.84 dB** |
+
+The four-map gains were 0.12 dB (95% paired interval 0.06 to 0.21)
+and 0.16 dB (0.07 to 0.28). Both four-map searches triggered on 2 of
+299 blanks at the weaker matched candidate cut. The original two-map
+searches triggered on 1 and 0 respectively. These are matched **nominal**
+rates. The observed rates differ.
+
+We also checked [every possible calibration split](../results/calibration-splits.csv)
+of the 498 ordinary blank pairs. This gives exactly 1% average blank
+triggers for each method. The gains stayed at 0.12 and 0.16 dB. **Without
+Lovell at 11:58, the gain was only 0.01 dB** (−0.05 to +0.07). This
+follow-up reuses recorded scores. The original decisions stand.
+
+At **4,160 bytes**, two 4-bit maps needed only 0.08 dB more signal
+in the first epoch (95% paired interval 0.03–0.15) and 0.20 dB more
+in the second (0.11–0.31) than four 4-bit maps. This cheaper option
+triggered on 2 and 1 of the 299 blanks at the matched candidate cut.
+It is part of the original study and shares its interference limitation.
+
+![Measured signal levels for 50% recovery of injected messages at several byte budgets, with paired bootstrap intervals.](sensitivity.svg)
+
+```sh
+python3 analysis/explore.py --epoch 1158 --snr -32 --max-bytes 4160 --gate matched
+```
+
+### What happens when the pilots vanish?
+
+A separate test used new random words, one feed per telescope and
+recorded 11:58 noise from 64 additional frequency slices. Every pilot
+interval kept its original noise. The coordinator received seven
+8 KiB waveform packets.
+
+| Per-radio level | Local menus alone | Hub, all bits correct | Strict network only |
+|---|---:|---:|---:|
+| −30 dB, primary endpoint | 0/64 | 64/64 | 28/64 (32.3–55.9%) |
+| −32 dB, paired stress test | 0/64 | **60/64** | **60/64 (85.0–97.5%)** |
+
+Intervals are 95% Wilson bounds. The strict count excludes any individual
+success, any converged verified solo word, or even the target appearing in
+one radio’s candidate list. Stronger signals give solo receivers more
+chances to succeed. In **39 of 64** weak trials, the hub passed this rule
+even though no local pilot menu contained a track within 1/3 s and 0.6 Hz
+of the true one.
+
+The data-only route missed all 64 trials with independent large clock and
+frequency errors. The complementary local routes recovered those messages.
+This is a measured reason to keep both. These 784 tests predate the
+[interference safeguards](../protocol/interference.md). No field method was
+run on the Venus carrier.
+
+### When interference looks like a word
+
+In the original controls, a steady carrier led to checksum-valid false
+words that both encoders reproduced. Every one of the 1,569 incorrect
+releases across those controls used a single data tone. A follow-up
+tested coherent carrier subtraction at each station and a veto on words
+with too little evidence for the **order** of the tones.
+
+With a sweeping carrier over a −30 dB message, the waveform receiver
+improved from **32/96 to 96/96** exact recoveries. The paired gain was
+66.7 percentage points (95% interval 57.3–76.0). The safeguards withheld
+every stationary and steadily sweeping carrier-only case. A periodically
+changing phase still fooled the waveform receiver **4/96** times and
+the maps **2/96** times. Five distinct cases failed.
+
+The field receiver now also filters persistent power along a moving
+frequency track. The hub insists that the tone-order test survive loss
+of **any three data frequencies per radio**, with different frequencies
+allowed at each site. In `report.html`, try **First failure** to see the
+limit on a particular word. The test holds timing, scale and word fixed.
+It never searches for another candidate after a veto.
+
+![The pilotless example survives any 14 frequency deletions per radio. With 15, the worst array score falls below five.](deletion.svg)
+
+### Does the protection work on fresh receiver noise?
+
+We froze the new receiver and ran [950 cases](../protocol/diversity.md)
+on earlier samples from the same observations. The first three rows
+below share 64 new words and noise slices. Each radio receives a signal
+at a nominal −32 dB during active slots.
+
+| Signal in recorded noise | Previous waveform, exact | Final waveform, exact | Final waveform, strict network only |
+|---|---:|---:|---:|
+| All pilots, no added interference | 64/64 | 64/64 | 56/64 |
+| All pilots, wobbling carrier | 16/64 | **64/64** | **29/64** |
+| No pilots, same carrier | 2/64 | **62/64** | **30/64** |
+
+The primary mixed-signal comparison gained 75.0 percentage points in
+exact recovery (95% paired interval 64.1–85.9). The moving notch supplied
+the gain. The frequency veto alone rejected every carrier-only error in
+this test. A solo that returned a different word still disqualified a
+strict hit. [Why the counts differ](../results/README.md#why-exact-and-strict-counts-differ)
+
+The final waveform receiver withheld all 299 ordinary blanks and all 299
+wobbling carriers without a message. Each zero count gives a one-sided
+95% upper bound of 0.997% under the binomial model. The conditions reuse
+the same 299 slices. **The optional map receiver still released a word on
+13/32 split arrays.** The default waveform receiver withheld all 32.
+Keep the waveform format when different stations may be hearing different
+messages. The upper bound for 0/32 is 8.94%.
+
+[Performance and uncertainty](../results/sensitivity.csv) ·
+[Field experiment](../results/field-summary.json) ·
+[Interference experiment](../results/interference-summary.json) ·
+[Frequency diversity](../results/diversity-summary.json) ·
+[Validation checks](testing.md)

@@ -18,4 +18,13 @@ fi
 export PYTHONPATH="$root/src:$root"
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 make -C "$root" --silent all
+if [ "$1" = subsets ]; then
+  shift
+  exec "$py" -B -P -m analysis.subsets "$@"
+fi
+if [ "$1" = --help ] || [ "$1" = -h ]; then
+  "$py" -B -P -m field.commands "$@"
+  printf '\n  subsets   replay all groups after a recovery (./listen subsets --help)\n'
+  exit 0
+fi
 exec "$py" -B -P -m field.commands "$@"

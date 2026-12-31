@@ -261,3 +261,4 @@ def audit(folder, files):
         )
     print("Decision file SHA-256", hashlib.sha256(raw).hexdigest())
     print("This check cannot authenticate a radio or locate a transmitter.")
+    return packets, result

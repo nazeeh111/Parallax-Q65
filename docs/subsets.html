@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Take a radio offline · Parallax-Q65</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17212b;--soft:#526174;--line:#dbe1e6;--paper:#f2f4f7;--blue:#165cb9}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid #d6dce4}
+main,.head{width:min(1088px,calc(100% - 48px));margin:auto}
+.head,.brand,nav,.strip,.keys,.row,button,.caps{display:flex;align-items:center}
+.head,.row,.caps{justify-content:space-between}
+.head{height:48px}
+.brand{font-weight:650;font-size:16px;gap:9px}
+.brand svg{width:29px;height:26px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;line-height:1.2;font-weight:650}
+h2{font-size:16px;letter-spacing:-.015em;font-weight:620}
+main{padding:28px 0 46px}
+main>p{margin:6px 0 20px;color:var(--soft)}
+small,.hint,.caps,.label{color:var(--soft);font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+button{justify-content:center;font:inherit;font-size:14px;cursor:pointer;background:white;border:1px solid #bbc4cf;border-radius:6px;color:var(--ink);min-height:36px;padding:0 12px;gap:6px}
+button:focus-visible,summary:focus-visible{outline:3px solid #3472c4;outline-offset:3px}
+button:hover{background:#edf2f8;border-color:var(--ink)}
+button:disabled{cursor:default}
+button[hidden]{display:none}
+#switches{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:8px;margin:14px 0}
+#switches button{flex-direction:column;padding:13px 0 10px;font-size:14px;font-weight:550;line-height:1.2;gap:4px}
+#switches button[aria-pressed=true],#all{background:var(--ink);color:white;border-color:var(--ink)}
+#switches button[aria-pressed=true]:hover,#all:hover{background:#354357}
+#switches button[aria-pressed=false]{background:#f5f7f9;color:#556375;border-style:dashed}
+#switches button[aria-pressed=false]:hover{border-style:solid;background:#e6ebf1}
+#switches svg{stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:44px;height:39px}
+#switches button[aria-pressed=false] .signal{visibility:hidden}
+#switches button[aria-pressed=false] svg{transform:rotateY(180deg)}
+#switches span{font-size:12px;font-weight:400}
+nav,.keys{gap:8px;flex-wrap:wrap}
+nav{margin-top:2px}
+.big{font-size:clamp(22px,3.2vw,30px);font-weight:650;letter-spacing:-.035em;margin:4px 0}
+#why{min-height:46px}
+dl{margin:15px 0 0}
+dl div{border-top:1px solid #e6e9ee;display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;gap:12px}
+dt{color:var(--soft);font-size:14px}
+dd{margin:0;font-weight:550}
+#meter{position:relative;margin:25px 0 7px;height:10px;background:#e9edf1;border-radius:2px}
+#bar{display:block;background:var(--blue);height:100%;border-radius:2px}
+#floor{position:absolute;height:18px;bottom:-4px;width:2px;background:var(--ink)}
+#floor span{position:absolute;bottom:18px;font-size:11px;white-space:nowrap;transform:translateX(-50%)}
+#chart .row{height:34px;gap:18px}
+#chart .label{width:55px;text-align:right}
+.track{height:10px;flex:1;background:#ecf0f4}
+.track span{display:block;height:100%;background:#9cabbc}
+#chart .active .track span{background:var(--blue)}
+#chart .active .label,#chart .active strong{color:var(--blue);font-weight:650}
+#chart strong{font-size:14px;min-width:58px;font-weight:450;text-align:right}
+#chart{margin:12px 0 10px}
+#chartTitle{margin-bottom:5px}
+.next{margin-top:12px}
+#changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:7px;margin-top:12px}
+#changes button{display:block;padding:9px 3px;text-align:center;line-height:1.4}
+#changes span{display:block;font-size:12px;color:var(--soft)}
+#changes .match span{color:var(--blue);font-weight:600}
+details{font-size:14px;border-top:1px solid #d6dce4;padding-top:14px;margin:20px 0 0}
+summary{font-weight:600;cursor:pointer}
+details p{max-width:84ch;color:var(--soft);margin:9px 0}
+code{overflow-wrap:anywhere;font-size:12px}
+#download{padding:0 10px;font-size:13px;min-height:32px}
+@media(max-width:760px){
+ main,.head{width:calc(100% - 32px)}
+ .panel{padding:16px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #switches{gap:4px}
+ #switches button{font-size:13px;min-width:0}
+ #switches svg{width:30px;height:30px;max-width:100%}
+ #changes{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+ nav button{font-size:13px;padding:0 8px}
+ #why{min-height:0}
+ main{padding-top:21px}
+ .scope{display:none}
+ .row{gap:8px;flex-wrap:wrap}
+ .head{gap:5px}
+}
+@media print{body{background:white}nav,#download,#changes,.next{display:none}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M2 7a13 13 0 0 0 26 0M6 7a9 9 0 0 0 18 0M15 8v15M10 23h10"/><circle cx="15" cy="5" r="2"/></svg>Parallax-Q65<span class="hint scope"> / Receiver groups</span></div><button id="download">Export data</button></div></header>
+<main>
+<h1>Take a radio offline</h1>
+<p id="source"></p>
+<noscript>Enable JavaScript in this local file to inspect the recorded decisions.</noscript>
+<section class="panel">
+<div class="row"><h2>Which radios can recover the word?</h2><span class="hint">Select a dish to turn it on or off.</span></div>
+<div id="switches" role="group" aria-label="Participating radios"></div>
+<nav aria-label="Explore measured groups"><button id="all">All radios</button><button id="flip" hidden>Try a reversal</button><button id="minimum">Smallest match</button><button id="break">Closest failure</button><button id="swap">Swap one radio</button></nav>
+<p class="hint" id="story" style="margin-top:12px" hidden></p>
+</section>
+<div class="grid">
+<section class="panel">
+<div class="row"><h2>Receiver decision</h2><span class="hint" id="size"></span></div>
+<div aria-live="polite" aria-atomic="true"><p class="big" id="verdict"></p><p class="hint" id="why"></p></div>
+<div id="scale">
+<div id="meter"><span id="bar"></span><div id="floor"><span>69 required</span></div></div>
+<div class="caps"><span>0</span><span id="limit"></span></div>
+</div>
+<dl>
+<div><dt>Leading score</dt><dd id="score"></dd></div>
+<div><dt>Verified candidates</dt><dd id="candidates"></dd></div>
+<div><dt>Decoder calls</dt><dd id="calls"></dd></div>
+<div><dt>Packet data</dt><dd id="bytes"></dd></div>
+</dl>
+</section>
+<section class="panel">
+<h2 id="chartTitle">Same word by group size</h2>
+<p class="hint">Matching groups out of every group that size.</p>
+<div id="chart"></div>
+<p id="summary"></p>
+</section>
+</div>
+<section class="panel next">
+<h2>What would one more change do?</h2>
+<p class="hint">Each option below shows the result after that change. Select one to inspect it.</p>
+<div id="changes"></div>
+</section>
+<details open><summary>How to read this experiment</summary>
+<p id="method"></p>
+<p>All groups share one observation. Each group of two or more ran its own synchronization and code search. The individual outcomes come from the independent packet searches in the full run. A match means all 77 bits agree with the full array. The score belongs to the strongest candidate in the selected group. A high score alone cannot establish a recovery.</p>
+<p>The switches look up completed runs stored in this file. This comparison cannot change the original decision. These overlapping groups do not measure a success probability. No packet samples or candidate words are included.</p>
+<p>SHA-256 of the ordered packets<br><code id="digest"></code></p>
+</details>
+</main>
+<template id="dish"><svg viewBox="0 0 48 43" aria-hidden="true"><path d="M6 10a19 19 0 0 0 32 16L6 10ZM6 10l21-3 11 19M27 7l-8 16M16 29l-4 10m11-9 4 9M8 39h24M14 34h11"/><circle cx="27" cy="7" r="2.2" fill="currentColor"/><path class="signal" d="M34 5q3 1 4 4m-3-8q6 2 8 8"/></svg></template>
+<script id="data" type="application/json">{"case":"faint-000","mode":"field study","packet_digest":"574a91d5cf6addc009a83c9bddaf3b160e2d71ac2ea2d34d8c97ccdd928ed908","radios":7,"counts":[[0,7],[0,21],[6,35],[21,35],[20,21],[7,7],[1,1]],"minimum":3,"losses":1,"rows":[{"mask":1,"status":"solo","outcome":"withheld"},{"mask":2,"status":"solo","outcome":"withheld"},{"mask":4,"status":"solo","outcome":"withheld"},{"mask":8,"status":"solo","outcome":"withheld"},{"mask":16,"status":"solo","outcome":"withheld"},{"mask":32,"status":"solo","outcome":"withheld"},{"mask":64,"status":"solo","outcome":"withheld"},{"mask":3,"status":"insufficient support","top_score":34.200202,"proposals":156,"calls":95,"assignments":1301048,"outcome":"withheld"},{"mask":5,"status":"insufficient support","top_score":31.255265,"proposals":207,"calls":97,"assignments":1314324,"outcome":"withheld"},{"mask":6,"status":"insufficient support","top_score":23.84794,"proposals":146,"calls":96,"assignments":1314324,"outcome":"withheld"},{"mask":9,"status":"insufficient support","top_score":28.622113,"proposals":188,"calls":100,"assignments":1354152,"outcome":"withheld"},{"mask":10,"status":"insufficient support","top_score":30.145694,"proposals":164,"calls":101,"assignments":1380704,"outcome":"withheld"},{"mask":12,"status":"insufficient support","top_score":29.354991,"proposals":168,"calls":99,"assignments":1354152,"outcome":"withheld"},{"mask":17,"status":"insufficient support","top_score":24.793933,"proposals":172,"calls":96,"assignments":1301048,"outcome":"withheld"},{"mask":18,"status":"insufficient support","top_score":24.090477,"proposals":144,"calls":99,"assignments":1340876,"outcome":"withheld"},{"mask":20,"status":"insufficient support","top_score":31.698379,"proposals":172,"calls":98,"assignments":1327600,"outcome":"withheld"},{"mask":24,"status":"insufficient support","top_score":31.989007,"proposals":154,"calls":99,"assignments":1340876,"outcome":"withheld"},{"mask":33,"status":"insufficient support","top_score":33.530667,"proposals":186,"calls":97,"assignments":1327600,"outcome":"withheld"},{"mask":34,"status":"insufficient support","top_score":36.558082,"proposals":143,"calls":100,"assignments":1354152,"outcome":"withheld"},{"mask":36,"status":"insufficient support","top_score":26.013148,"proposals":184,"calls":101,"assignments":1380704,"outcome":"withheld"},{"mask":40,"status":"insufficient support","top_score":29.171336,"proposals":169,"calls":102,"assignments":1393980,"outcome":"withheld"},{"mask":48,"status":"insufficient support","top_score":25.682603,"proposals":144,"calls":98,"assignments":1340876,"outcome":"withheld"},{"mask":65,"status":"insufficient support","top_score":23.185966,"proposals":172,"calls":95,"assignments":1301048,"outcome":"withheld"},{"mask":66,"status":"insufficient support","top_score":28.588563,"proposals":129,"calls":97,"assignments":1327600,"outcome":"withheld"},{"mask":68,"status":"insufficient support","top_score":21.486064,"proposals":160,"calls":98,"assignments":1327600,"outcome":"withheld"},{"mask":72,"status":"insufficient support","top_score":26.302442,"proposals":162,"calls":98,"assignments":1340876,"outcome":"withheld"},{"mask":80,"status":"insufficient support","top_score":26.2376,"proposals":150,"calls":94,"assignments":1287772,"outcome":"withheld"},{"mask":96,"status":"insufficient support","top_score":29.365415,"proposals":159,"calls":97,"assignments":1327600,"outcome":"withheld"},{"mask":7,"status":"insufficient support","top_score":29.771102,"proposals":292,"calls":174,"assignments":2376404,"outcome":"withheld"},{"mask":11,"status":"insufficient support","top_score":27.280212,"proposals":333,"calls":179,"assignments":2429508,"outcome":"withheld"},{"mask":13,"status":"insufficient support","top_score":29.84558,"proposals":348,"calls":176,"assignments":2402956,"outcome":"withheld"},{"mask":14,"status":"insufficient support","top_score":25.187213,"proposals":283,"calls":176,"assignments":2416232,"outcome":"withheld"},{"mask":19,"status":"insufficient support","top_score":26.530024,"proposals":301,"calls":176,"assignments":2402956,"outcome":"withheld"},{"mask":21,"status":"insufficient support","top_score":30.978911,"proposals":328,"calls":175,"assignments":2389680,"outcome":"withheld"},{"mask":22,"status":"insufficient support","top_score":22.095934,"proposals":285,"calls":176,"assignments":2402956,"outcome":"withheld"},{"mask":25,"status":"insufficient support","top_score":28.650335,"proposals":332,"calls":175,"assignments":2389680,"outcome":"withheld"},{"mask":26,"status":"insufficient support","top_score":26.555734,"proposals":293,"calls":179,"assignments":2442784,"outcome":"withheld"},{"mask":28,"status":"insufficient support","top_score":30.43407,"proposals":309,"calls":178,"assignments":2429508,"outcome":"withheld"},{"mask":35,"status":"insufficient support","top_score":34.887072,"proposals":302,"calls":176,"assignments":2416232,"outcome":"withheld"},{"mask":37,"status":"insufficient support","top_score":32.220674,"proposals":345,"calls":176,"assignments":2416232,"outcome":"withheld"},{"mask":38,"status":"recovered","top_score":71.807515,"proposals":294,"calls":178,"assignments":2429508,"outcome":"same"},{"mask":41,"status":"insufficient support","top_score":32.25366,"proposals":347,"calls":180,"assignments":2456060,"outcome":"withheld"},{"mask":42,"status":"recovered","top_score":88.528891,"proposals":315,"calls":182,"assignments":2482612,"outcome":"same"},{"mask":44,"status":"recovered","top_score":93.786237,"proposals":312,"calls":178,"assignments":2442784,"outcome":"same"},{"mask":49,"status":"insufficient support","top_score":32.13917,"proposals":310,"calls":176,"assignments":2402956,"outcome":"withheld"},{"mask":50,"status":"insufficient support","top_score":35.5695,"proposals":260,"calls":179,"assignments":2442784,"outcome":"withheld"},{"mask":52,"status":"insufficient support","top_score":30.189121,"proposals":287,"calls":177,"assignments":2429508,"outcome":"withheld"},{"mask":56,"status":"insufficient support","top_score":27.53864,"proposals":277,"calls":180,"assignments":2456060,"outcome":"withheld"},{"mask":67,"status":"insufficient support","top_score":32.720441,"proposals":285,"calls":174,"assignments":2376404,"outcome":"withheld"},{"mask":69,"status":"insufficient support","top_score":32.294842,"proposals":338,"calls":177,"assignments":2416232,"outcome":"withheld"},{"mask":70,"status":"recovered","top_score":78.637236,"proposals":273,"calls":175,"assignments":2402956,"outcome":"same"},{"mask":73,"status":"insufficient support","top_score":27.356295,"proposals":306,"calls":176,"assignments":2389680,"outcome":"withheld"},{"mask":74,"status":"insufficient support","top_score":26.969413,"proposals":297,"calls":176,"assignments":2402956,"outcome":"withheld"},{"mask":76,"status":"recovered","top_score":88.783077,"proposals":297,"calls":177,"assignments":2416232,"outcome":"same"},{"mask":81,"status":"insufficient support","top_score":26.305612,"proposals":323,"calls":174,"assignments":2376404,"outcome":"withheld"},{"mask":82,"status":"insufficient support","top_score":24.649543,"proposals":266,"calls":175,"assignments":2389680,"outcome":"withheld"},{"mask":84,"status":"insufficient support","top_score":24.164491,"proposals":301,"calls":175,"assignments":2402956,"outcome":"withheld"},{"mask":88,"status":"insufficient support","top_score":21.539534,"proposals":268,"calls":176,"assignments":2402956,"outcome":"withheld"},{"mask":97,"status":"insufficient support","top_score":32.297914,"proposals":301,"calls":176,"assignments":2416232,"outcome":"withheld"},{"mask":98,"status":"insufficient support","top_score":24.93374,"proposals":246,"calls":176,"assignments":2402956,"outcome":"withheld"},{"mask":100,"status":"insufficient support","top_score":21.803438,"proposals":299,"calls":175,"assignments":2402956,"outcome":"withheld"},{"mask":104,"status":"recovered","top_score":86.20768,"proposals":269,"calls":178,"assignments":2442784,"outcome":"same"},{"mask":112,"status":"insufficient support","top_score":25.008659,"proposals":295,"calls":174,"assignments":2389680,"outcome":"withheld"},{"mask":15,"status":"recovered","top_score":79.81598,"proposals":366,"calls":224,"assignments":3040204,"outcome":"same"},{"mask":23,"status":"insufficient support","top_score":27.080335,"proposals":356,"calls":223,"assignments":3026928,"outcome":"withheld"},{"mask":27,"status":"insufficient support","top_score":24.794007,"proposals":350,"calls":227,"assignments":3066756,"outcome":"withheld"},{"mask":29,"status":"insufficient support","top_score":23.072548,"proposals":421,"calls":222,"assignments":3013652,"outcome":"withheld"},{"mask":30,"status":"recovered","top_score":85.354267,"proposals":345,"calls":225,"assignments":3053480,"outcome":"same"},{"mask":39,"status":"recovered","top_score":78.286556,"proposals":391,"calls":226,"assignments":3080032,"outcome":"same"},{"mask":43,"status":"recovered","top_score":96.676442,"proposals":397,"calls":230,"assignments":3106584,"outcome":"same"},{"mask":45,"status":"recovered","top_score":90.889155,"proposals":416,"calls":228,"assignments":3093308,"outcome":"same"},{"mask":46,"status":"recovered","top_score":111.94345,"proposals":371,"calls":228,"assignments":3093308,"outcome":"same"},{"mask":51,"status":"insufficient support","top_score":25.870035,"proposals":378,"calls":225,"assignments":3066756,"outcome":"withheld"},{"mask":53,"status":"insufficient support","top_score":24.518436,"proposals":396,"calls":225,"assignments":3053480,"outcome":"withheld"},{"mask":54,"status":"recovered","top_score":70.662865,"proposals":321,"calls":226,"assignments":3066756,"outcome":"same"},{"mask":57,"status":"insufficient support","top_score":27.346559,"proposals":411,"calls":227,"assignments":3080032,"outcome":"withheld"},{"mask":58,"status":"recovered","top_score":89.583216,"proposals":344,"calls":229,"assignments":3106584,"outcome":"same"},{"mask":60,"status":"recovered","top_score":94.856651,"proposals":384,"calls":228,"assignments":3093308,"outcome":"same"},{"mask":71,"status":"recovered","top_score":85.505345,"proposals":363,"calls":223,"assignments":3026928,"outcome":"same"},{"mask":75,"status":"recovered","top_score":89.237562,"proposals":363,"calls":224,"assignments":3026928,"outcome":"same"},{"mask":77,"status":"recovered","top_score":96.373126,"proposals":417,"calls":226,"assignments":3053480,"outcome":"same"},{"mask":78,"status":"recovered","top_score":112.443909,"proposals":362,"calls":226,"assignments":3066756,"outcome":"same"},{"mask":83,"status":"insufficient support","top_score":24.47647,"proposals":346,"calls":223,"assignments":3026928,"outcome":"withheld"},{"mask":85,"status":"insufficient support","top_score":25.926859,"proposals":388,"calls":222,"assignments":3013652,"outcome":"withheld"},{"mask":86,"status":"insufficient support","top_score":65.740463,"proposals":345,"calls":223,"assignments":3026928,"outcome":"withheld"},{"mask":89,"status":"insufficient support","top_score":25.12847,"proposals":385,"calls":224,"assignments":3026928,"outcome":"withheld"},{"mask":90,"status":"recovered","top_score":72.536539,"proposals":350,"calls":226,"assignments":3066756,"outcome":"same"},{"mask":92,"status":"recovered","top_score":70.295402,"proposals":361,"calls":225,"assignments":3053480,"outcome":"same"},{"mask":99,"status":"insufficient support","top_score":26.231566,"proposals":360,"calls":223,"assignments":3026928,"outcome":"withheld"},{"mask":101,"status":"recovered","top_score":74.804062,"proposals":409,"calls":225,"assignments":3066756,"outcome":"same"},{"mask":102,"status":"recovered","top_score":89.172011,"proposals":340,"calls":225,"assignments":3053480,"outcome":"same"},{"mask":105,"status":"recovered","top_score":76.553323,"proposals":372,"calls":227,"assignments":3066756,"outcome":"same"},{"mask":106,"status":"recovered","top_score":104.420806,"proposals":360,"calls":225,"assignments":3066756,"outcome":"same"},{"mask":108,"status":"recovered","top_score":101.773707,"proposals":403,"calls":226,"assignments":3093308,"outcome":"same"},{"mask":113,"status":"insufficient support","top_score":24.603549,"proposals":400,"calls":223,"assignments":3026928,"outcome":"withheld"},{"mask":114,"status":"insufficient support","top_score":23.70862,"proposals":340,"calls":225,"assignments":3053480,"outcome":"withheld"},{"mask":116,"status":"insufficient support","top_score":24.416574,"proposals":391,"calls":222,"assignments":3040204,"outcome":"withheld"},{"mask":120,"status":"recovered","top_score":72.370542,"proposals":361,"calls":228,"assignments":3093308,"outcome":"same"},{"mask":31,"status":"recovered","top_score":89.917486,"proposals":455,"calls":277,"assignments":3704004,"outcome":"same"},{"mask":47,"status":"recovered","top_score":119.9306,"proposals":478,"calls":279,"assignments":3743832,"outcome":"same"},{"mask":55,"status":"recovered","top_score":77.156988,"proposals":466,"calls":277,"assignments":3717280,"outcome":"same"},{"mask":59,"status":"recovered","top_score":83.728001,"proposals":448,"calls":279,"assignments":3730556,"outcome":"same"},{"mask":61,"status":"recovered","top_score":89.836875,"proposals":505,"calls":280,"assignments":3730556,"outcome":"same"},{"mask":62,"status":"recovered","top_score":112.978027,"proposals":438,"calls":280,"assignments":3730556,"outcome":"same"},{"mask":79,"status":"recovered","top_score":119.187304,"proposals":472,"calls":275,"assignments":3704004,"outcome":"same"},{"mask":87,"status":"recovered","top_score":83.958314,"proposals":467,"calls":276,"assignments":3677452,"outcome":"same"},{"mask":91,"status":"recovered","top_score":87.695246,"proposals":415,"calls":276,"assignments":3704004,"outcome":"same"},{"mask":93,"status":"recovered","top_score":94.015925,"proposals":491,"calls":276,"assignments":3677452,"outcome":"same"},{"mask":94,"status":"recovered","top_score":100.665602,"proposals":427,"calls":277,"assignments":3690728,"outcome":"same"},{"mask":103,"status":"recovered","top_score":98.52301,"proposals":482,"calls":277,"assignments":3704004,"outcome":"same"},{"mask":107,"status":"recovered","top_score":112.41134,"proposals":448,"calls":275,"assignments":3690728,"outcome":"same"},{"mask":109,"status":"recovered","top_score":108.097165,"proposals":522,"calls":278,"assignments":3717280,"outcome":"same"},{"mask":110,"status":"recovered","top_score":129.460352,"proposals":432,"calls":279,"assignments":3743832,"outcome":"same"},{"mask":115,"status":"insufficient support","top_score":66.403652,"proposals":432,"calls":276,"assignments":3690728,"outcome":"withheld"},{"mask":117,"status":"recovered","top_score":72.329522,"proposals":506,"calls":278,"assignments":3717280,"outcome":"same"},{"mask":118,"status":"recovered","top_score":94.963724,"proposals":430,"calls":277,"assignments":3704004,"outcome":"same"},{"mask":121,"status":"recovered","top_score":78.787933,"proposals":438,"calls":279,"assignments":3717280,"outcome":"same"},{"mask":122,"status":"recovered","top_score":98.777386,"proposals":418,"calls":278,"assignments":3717280,"outcome":"same"},{"mask":124,"status":"recovered","top_score":100.47672,"proposals":463,"calls":278,"assignments":3730556,"outcome":"same"},{"mask":63,"status":"recovered","top_score":111.685206,"proposals":577,"calls":328,"assignments":4367804,"outcome":"same"},{"mask":95,"status":"recovered","top_score":117.948121,"proposals":546,"calls":323,"assignments":4341252,"outcome":"same"},{"mask":111,"status":"recovered","top_score":130.069591,"proposals":564,"calls":327,"assignments":4367804,"outcome":"same"},{"mask":119,"status":"recovered","top_score":94.398472,"proposals":507,"calls":326,"assignments":4341252,"outcome":"same"},{"mask":123,"status":"recovered","top_score":100.953384,"proposals":516,"calls":326,"assignments":4354528,"outcome":"same"},{"mask":125,"status":"recovered","top_score":106.853603,"proposals":562,"calls":328,"assignments":4367804,"outcome":"same"},{"mask":126,"status":"recovered","top_score":129.561128,"proposals":477,"calls":328,"assignments":4367804,"outcome":"same"},{"mask":127,"status":"recovered","top_score":129.136635,"proposals":617,"calls":374,"assignments":4991776,"outcome":"same"}]}</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('data').textContent);
+const n = data.radios;
+const full = (1 << n) - 1;
+const bits = Array.from({length:n}, (_,i) => 1 << i);
+const members = m => bits.flatMap((bit,i) => m & bit ? [i+1] : []);
+const rows = new Map(data.rows.map(r => [r.mask,r]));
+const labels = {same:'Same word',withheld:'No word',other:'Different word'};
+const count = (number, one, many) => number + ' ' + (number === 1 ? one : many);
+const label = k => String(k).padStart(2,'0');
+const closest = data.rows.filter(r => r.outcome !== 'same').reverse();
+const smallest = data.rows.find(r => r.outcome === 'same').mask;
+const maxScore = Math.ceil(Math.max(100,...data.rows.map(r => r.top_score || 0)) / 20) * 20;
+const fill = (id,s) => { byId(id).textContent = s; };
+function part(tag,text,cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function button(parent,action) {
+  const btn = part('button');
+  parent.append(btn);
+  btn.addEventListener('click',action);
+  return btn;
+}
+
+const demo = data.case === 'faint-000';
+fill('source',demo ?
+  'Trial faint-000 · Simulated message at −32 dB in recorded telescope noise. All 22 synchronization tones were absent.' :
+  data.case ? 'Trial ' + data.case + ' · Simulated message in recorded telescope noise.' :
+  data.mode === 'simulation' ? 'Simulated packets · Diagnostic replay of one full-array recovery.' :
+  'Field receiver · Diagnostic replay of one full-array recovery.');
+fill('method',demo ?
+  'Parallax recovered the injected message. No individual search had it on its list. The separate Venus archive experiment found no accepted message.' :
+  data.case ? 'The complete array recovered the known injection in the original field study.' :
+  'The complete array passed the packet audit before these comparisons. The original word is the reference. Its source and correctness remain unknown.');
+fill('digest',data.packet_digest);
+fill('limit',maxScore);
+byId('floor').style.left = (6900/maxScore) + '%';
+byId('break').hidden = !closest.length;
+const smallestText = count(data.minimum,'radio','radios');
+const guarantee = data.losses === 0 ? 'Even one loss can change the result.' :
+  'The word survives every choice of ' + count(data.losses,'lost radio','lost radios') + ' or fewer.';
+fill('summary','The smallest match uses ' + smallestText + '. ' + guarantee);
+
+// Find a reversal from the actual results, independent of station labels.
+const reversals = [];
+for(const [m,r] of rows) {
+  if(r.outcome !== 'same') continue;
+  bits.forEach((bit,i) => {
+    if(!(m & bit) && rows.get(m | bit).outcome === 'withheld') {
+      reversals.push({before:m,after:m|bit,radio:label(i+1)});
+    }
+  });
+}
+let current = full;
+if (reversals.length) {
+  const {before,after,radio} = reversals[0];
+  byId('flip').hidden = byId('story').hidden = false;
+  fill('story','Try a reversal. Start with ' + members(before).map(label).join(' + ') +
+    ', then switch radio ' + radio + ' on and off. Both groups had a separate search.');
+  byId('flip').addEventListener('click',() => select(current === before ? after : before));
+}
+const switches = [];
+const changes = [];
+const chart = [];
+for (let i=0;i<n;i++) {
+  const toggle = () => select(current ^ bits[i]);
+  const btn = button(byId('switches'),toggle);
+  btn.setAttribute('aria-label','Radio '+(i+1));
+  const state = part('span');
+  btn.append(byId('dish').content.cloneNode(true),label(i+1),state);
+  switches.push({btn,state});
+  const change = button(byId('changes'),toggle);
+  changes.push(change);
+  const [correct,total] = data.counts[i];
+  const row = part('div',null,'row');
+  const track = part('div',null,'track');
+  const bar = part('span');
+  bar.style.width = (100*correct/total) + '%';
+  track.append(bar);
+  row.append(part('span',count(i+1,'radio','radios'),'label'),track,part('strong',correct+' / '+total));
+  byId('chart').append(row);
+  chart.push(row);
+}
+
+function select(m) {
+  if (!rows.has(m)) return;
+  current = m;
+  const r = rows.get(m);
+  const k = members(m).length;
+  fill('verdict',labels[r.outcome]);
+  const status = {
+    'insufficient support':'Too little evidence or too few radios supported the leader.',
+    'conflicting messages':'Different groups supported competing messages.',
+    'ambiguous list':'Two candidates scored too close together.',
+    'insufficient modulation':'The tone order failed the interference check.',
+    'insufficient frequency diversity':'The word depended on too few tone frequencies.'
+  };
+  fill('why',r.outcome === 'same' ?
+    (m === full ? 'This is the reference word. Remove radios to test whether the other groups recover it.' :
+      'All 77 bits agree with the full array. The receiver had only the selected packets.') :
+    r.outcome === 'other' ? 'This group released a different word. It cannot replace the full-array result.' :
+    k === 1 ? 'The individual packet search did not release a message.' :
+    status[r.status] || 'The receiver withheld the message.');
+  fill('size',k+' of '+n+' active');
+  fill('bytes',(k*8)+' KiB');
+  fill('score',r.top_score == null ? '—' : r.top_score.toFixed(2));
+  fill('candidates',r.proposals ?? '—');
+  fill('calls',r.calls ?? '—');
+  byId('scale').hidden = r.top_score == null;
+  byId('bar').style.width = (100*Math.max(0,r.top_score || 0)/maxScore)+'%';
+  byId('bar').style.background = r.outcome === 'same' ? 'var(--blue)' : '#8b99a9';
+  for(let i=0;i<n;i++) {
+    const enabled = Boolean(bits[i] & m);
+    const next = rows.get(m ^ bits[i]);
+    const {btn,state} = switches[i];
+    btn.setAttribute('aria-pressed',String(enabled));
+    state.textContent = enabled ? 'On' : 'Off';
+    btn.disabled = !next;
+    const change = changes[i];
+    change.disabled = !next;
+    const action = (enabled ? 'Remove ' : 'Add ') + label(i+1);
+    change.replaceChildren(action,part('span',next ? labels[next.outcome] : 'Last radio'));
+    change.classList.toggle('match',next?.outcome === 'same');
+    chart[i].classList.toggle('active',k === i+1);
+  }
+  byId('swap').disabled = m === full;
+  if (reversals.length) {
+    const first = reversals[0];
+    fill('flip',m === first.before ? 'Add radio '+first.radio :
+      m === first.after ? 'Remove radio '+first.radio : 'Try a reversal');
+  }
+}
+byId('swap').addEventListener('click',() => {
+  // Prefer a change of verdict at fixed bandwidth. Resolve ties by mask order.
+  const around = data.rows.filter(r => members(r.mask).length === members(current).length &&
+    members(r.mask ^ current).length === 2);
+  const next = around.find(r => r.outcome !== rows.get(current).outcome) ||
+    around.find(r => r.mask > current) || around[0];
+  if(next) select(next.mask);
+});
+byId('minimum').addEventListener('click',() => select(smallest));
+byId('all').addEventListener('click',() => select(full));
+byId('break').addEventListener('click',() => { if(closest.length) select(closest[0].mask); });
+byId('download').addEventListener('click',() => {
+  const file = new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
+  const a = part('a');
+  a.href = URL.createObjectURL(file);
+  a.download = 'subsets.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href),1000);
+});
+select(full);
+
+</script>
+</body>
+</html>

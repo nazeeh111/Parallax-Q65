@@ -8,3 +8,5 @@ results/*.json linguist-generated
 docs/example.html linguist-generated
 docs/faint-000.html linguist-generated
 docs/*.svg linguist-generated
+docs/subsets.html linguist-generated
+docs/parallax-q65.png binary

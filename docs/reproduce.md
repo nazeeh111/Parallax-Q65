@@ -238,6 +238,29 @@ and use `python -m paper.build` from the root. The default PDF timestamp
 comes from the last study seal so it stays fixed across rebuilds. An
 explicit `SOURCE_DATE_EPOCH` takes precedence.
 
+## Reproduce the illustrated radio groups
+
+```sh
+./witness faint-000 --subsets --jobs 4 -o work/illustration
+cmp work/illustration/faint-000/subsets.html docs/subsets.html
+python3 -m analysis.cover
+python3 -m analysis.share
+node tests/subsets.mjs
+```
+
+The first command regenerates the seven packets and checks the field
+ledger before replaying the 119 additional groups. It can take much longer
+than a single witness. This post-study diagnostic is separate from all
+four frozen experiments. The browser report embeds the complete result.
+Small changes in floating-point scores or work counts on another platform
+can affect the byte comparison. Read [the example](experiment.md) for the
+outcomes. The original 43-field witness comparison still applies.
+
+The cover command uses only Python’s standard library and the original
+`faint-000.html`. The optional share image requires the report’s ReportLab
+version plus Poppler’s `pdftoppm`. Its PNG compression may vary by platform.
+The Node test checks the offline controls with a document model.
+
 ## Reproduce the follow-up interference controls
 
 ```sh

@@ -197,9 +197,22 @@ def main():
         "--iq", type=Path, help="offline SigMF cache. Otherwise fetch missing receiver files"
     )
     parser.add_argument("-o", "--out", type=Path, help="new private output directory")
+    parser.add_argument(
+        "--subsets",
+        action="store_true",
+        help="after one exact recovery, replay all smaller groups of radios",
+    )
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        choices=range(1, 9),
+        default=2,
+        help="CPU workers for --subsets (default 2)",
+    )
     args = parser.parse_args()
     try:
         todo = select(args.cases)
+        check(not args.subsets or len(todo) == 1, "choose one case for --subsets")
         when = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
         dest = (args.out or ROOT / "work/witness" / when).resolve()
         check(not dest.exists(), "choose a new output directory")
@@ -217,7 +230,7 @@ def main():
         dest.mkdir(parents=True, mode=0o700)
         (dest / ".gitignore").write_text("*\n")
         mismatches = []
-        with pool(1) as local, pool(1) as remote:
+        with pool(1) as local, pool(args.jobs if args.subsets else 1) as remote:
             for name, kind, j in todo:
                 print("Replaying", name, flush=True)
                 obs = solve(local, remote, seed, kind, j)
@@ -225,6 +238,15 @@ def main():
                 save(dest, result)
                 if result["replication"]["mismatches"]:
                     mismatches.append(name)
+                elif args.subsets:
+                    from .subsets import save as save_groups
+                    from .subsets import study
+
+                    check(
+                        result["replication"]["comparison"]["exact"],
+                        "no exact full-array word to compare. No smaller groups tested",
+                    )
+                    save_groups(dest / name, study(obs[1], result, remote, historical=True))
         check(not mismatches, "not an exact replication for " + ", ".join(mismatches))
     except (ValueError, OSError, TypeError, KeyError) as exc:
         parser.exit(1, "Replication stopped. " + str(exc) + "\n")

@@ -3,6 +3,7 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { Node } from './dom.mjs';
 
 const template = readFileSync(new URL('../field/report.html', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../field/report.js', import.meta.url), 'utf8');
@@ -11,27 +12,6 @@ assert.equal(template.match(/__BEHAVIOR__/g).length, 1);
 assert.ok(!/(?:src|href)="(?:http|\/\/)/i.test(template));
 assert.ok(!/innerHTML|fetch\(|eval\(|document\.write/.test(source));
 
-class Node {
-  constructor(name) {
-    this.tagName = name.toUpperCase();
-    this.dataset = {};
-    this.attrs = {};
-    this.style = {};
-    this.value = '';
-    this.hidden = true;
-    this.nodes = [];
-    this.handlers = {};
-    this.classList = {toggle: (k,v) => this[k] = v};
-  }
-  set textContent(v) { this.nodes = [String(v)]; }
-  get textContent() { return this.nodes.map(x => x instanceof Node ? x.textContent : x).join(''); }
-  setAttribute(k, v) { this.attrs[k] = v; }
-  append(...items) { this.nodes.push(...items); }
-  addEventListener(k, f) { this.handlers[k] = f; }
-  click() { if (this.handlers.click) this.handlers.click(); }
-  replaceChildren(...items) { this.nodes = items; }
-  querySelector(name) { return this.nodes.find(x => x.tagName === name.toUpperCase()); }
-}
 function render(data) {
   const ids = {};
   for (const [,el,id] of template.matchAll(/<(\w+)[^>]*\bid="(\w+)"/g)) {

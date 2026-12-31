@@ -56,6 +56,18 @@ from those seven packets checked all 65 deletion budgets. The last
 passing budget was 17 frequencies per radio. Neither development fixture
 enters the blind-trial tables.
 
+## Exhaustive group replay
+
+The [worked example](experiment.md) is an analysis of a known injection
+after grading. We compared a direct replay with the `./witness --subsets`
+command on the same recordings. Tests independently enumerate all 127
+nonempty station groups and the cases where adding one station changes a
+match into a refusal. They check worker inputs, malformed rows, all six
+variable outcomes of a three-radio example in every combination, and
+the report’s links between the switches and the recorded decisions.
+The command for new observations uses the same presentation but runs the
+current field receiver. It checks the original full-array claim first.
+
 ## Private-record audit
 
 After reproducing the first two studies, an operator with the local

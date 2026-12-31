@@ -14,6 +14,7 @@ selection rule, control set and unit of uncertainty.
 ```sh
 make test PYTHON=.venv/bin/python
 node tests/report.mjs
+node tests/subsets.mjs
 python3 analysis/verify.py
 .venv/bin/python -B -m analysis.recheck
 ```

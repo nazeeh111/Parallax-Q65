@@ -145,6 +145,39 @@ with the receiver. The audit cannot verify what a radio observed before
 compression, identify a physical sender, certify an unmodified deployment
 or establish how many earlier attempts an operator made.
 
+## Which radios were essential?
+
+After a full-array waveform recovery, check **all** groups of two through
+seven radios. For an output from `./listen run` or `./listen demo`, use
+
+```sh
+./listen subsets observation --jobs 4
+```
+
+For a previous `join` decision, supply the original packets in the same
+order. Use a fresh output directory for each run.
+
+```sh
+./listen subsets joint-decision east.phq west.phq -o comparison
+```
+
+The command audits the full result before trying any smaller groups. A
+failed audit or a withheld word stops the comparison. The default is two
+CPU workers. There are 119 extra hub runs for a seven-radio array. The
+input limit is seven because the work roughly doubles per additional
+radio. The normal receiver still supports up to 16.
+
+Open the printed `subsets.html` file to toggle stations. **Smallest match**
+shows one of the fewest-radio groups that reproduced the word. **Closest
+failure** finds a group that lost the word while keeping as many radios
+as possible. **Swap one radio** keeps bandwidth fixed and prefers a change
+of outcome when possible. **Try a reversal** appears if adding a radio
+turns a match into a refusal. Radio numbers use the original packet order.
+
+The output is descriptive. Never use a subgroup to rescue a refusal or
+inflate a detection count. For an example with a known injection, see
+[the seven-radio experiment](experiment.md).
+
 ## Interference safeguards
 
 A continuous signal can mimic a valid Q65 codeword at a shifted carrier.
